@@ -141,18 +141,6 @@ src/
 data/             Created automatically on first run
 ```
 
-## How to Run
-
-1. Install JDK 17 or later and NetBeans IDE.
-2. Clone the repository:
-   ```
-   git clone <repository-url>
-   ```
-3. Open the project in NetBeans (**File → Open Project**).
-4. Run `Main.java` (or press **F6**).
-5. Log in with the default admin account, then create officer accounts and start using the system.
-
-The `data` folder is created automatically the first time the app runs.
 
 ## Project Scope
 
