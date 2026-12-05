@@ -1,4 +1,5 @@
-# CivicTrack — Smart Community Problem Reporting & Management System
+# CivicSphere
+A Smart Community Problem Reporting & Management System
 
 ## 1. Project Overview
 **CivicTrack** is an offline-first Java Swing desktop application built for communities to report, assign, track, and resolve local infrastructure and civic issues. It provides three dedicated role-based experiences (**Citizen**, **Officer**, and **Admin**) backed by local Java Object Serialization.
@@ -57,7 +58,7 @@ Created automatically on first startup:
 2. In NetBeans 8.2, click **File -> Open Project**, select the extracted `CivicTrack` folder, and press **F6**.
 
 ## 10. How to Reset Local Application Data
-Close CivicTrack and delete the `data/` folder inside the project directory. On next launch, default categories and the initial administrator account will be regenerated automatically.
+Close CivicTrack and delete the `data/` folder inside the project directory. On the next launch, default categories and the initial administrator account will be regenerated automatically.
 
 ## 11. Running the Automated Verification Suite
 In NetBeans 8.2, expand `Source Packages -> test`, right-click `SystemVerificationTest.java`, and select **Run File** (`Shift + F6`). All 11 workflow, permission, and serialization persistence checks will execute and print `[PASS]`/`[FAIL]` in the Output window.
