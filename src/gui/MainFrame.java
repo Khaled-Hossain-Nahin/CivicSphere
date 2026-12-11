@@ -53,6 +53,7 @@ public class MainFrame extends JFrame {
 
     private String activeCard = "";
     private String previousCard = "";
+    private String currentDetailsComplaintId = null;
 
     private ComplaintDetailsPanel detailsPanel;
     private CitizenDashboardPanel citizenDashboard;
@@ -145,6 +146,8 @@ public class MainFrame extends JFrame {
                     },
                     () -> navigateTo("CITIZEN_DASH")
             );
+            submitComplaintPanel.refreshCategories();
+
             myComplaintsPanel = new MyComplaintsPanel(
                     complaintService, categoryService, userService,
                     this::openComplaintDetails,
@@ -245,9 +248,21 @@ public class MainFrame extends JFrame {
         themeToggleBtn.setPreferredSize(new Dimension(112, 34));
         themeToggleBtn.addActionListener(e -> {
             String targetCard = activeCard.isEmpty() ? getDefaultCard() : activeCard;
+            String savedPrevCard = previousCard;
+            String savedComplaintId = currentDetailsComplaintId;
+
             UITheme.toggleMode();
             buildLayout();
+            previousCard = savedPrevCard;
+            currentDetailsComplaintId = savedComplaintId;
+
             refreshAllRolePanels();
+            if (submitComplaintPanel != null) {
+                submitComplaintPanel.refreshCategories();
+            }
+            if ("DETAILS".equals(targetCard) && currentDetailsComplaintId != null) {
+                detailsPanel.loadComplaint(currentDetailsComplaintId);
+            }
             navigateTo(targetCard);
             revalidate();
             repaint();
@@ -331,13 +346,16 @@ public class MainFrame extends JFrame {
         topTitleLabel.setText(pageTitles.getOrDefault(cardKey, "Civic Sphere"));
         topSubLabel.setText(pageSubtitles.getOrDefault(cardKey, ""));
 
-        if (!"CITIZEN_SUBMIT".equals(cardKey)) {
+        if ("CITIZEN_SUBMIT".equals(cardKey) && submitComplaintPanel != null) {
+            submitComplaintPanel.refreshCategories();
+        } else {
             refreshAllRolePanels();
         }
         cardLayout.show(contentPanel, cardKey);
     }
 
     private void openComplaintDetails(String complaintId) {
+        this.currentDetailsComplaintId = complaintId;
         detailsPanel.loadComplaint(complaintId);
         navigateTo("DETAILS");
     }
