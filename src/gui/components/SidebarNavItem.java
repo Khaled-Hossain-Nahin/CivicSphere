@@ -27,7 +27,7 @@ public class SidebarNavItem extends JButton {
         super(text);
         this.iconType = iconType;
         setFont(UITheme.FONT_BODY_BOLD);
-        setForeground(UITheme.TEXT_MUTED_DARK);
+        setForeground(UITheme.textMutedDark());
         setHorizontalAlignment(SwingConstants.LEFT);
         setFocusPainted(false);
         setBorderPainted(false);
@@ -55,7 +55,7 @@ public class SidebarNavItem extends JButton {
 
     public void setActive(boolean active) {
         this.active = active;
-        setForeground(active ? UITheme.TEXT_ON_DARK : UITheme.TEXT_MUTED_DARK);
+        setForeground(active ? UITheme.textOnDark() : UITheme.textMutedDark());
         repaint();
     }
 
@@ -65,21 +65,23 @@ public class SidebarNavItem extends JButton {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         if (active) {
-            g2.setColor(UITheme.BG_SIDEBAR_ACTIVE);
+            g2.setColor(UITheme.bgSidebarActive());
             g2.fillRoundRect(10, 2, getWidth() - 20, getHeight() - 4, 8, 8);
-            g2.setColor(UITheme.ACCENT);
+            g2.setColor(UITheme.neonHighlight());
             g2.fillRoundRect(0, 8, 4, getHeight() - 16, 4, 4);
         } else if (hovered) {
-            g2.setColor(UITheme.BG_SIDEBAR_HOVER);
+            g2.setColor(UITheme.bgSidebarHover());
             g2.fillRoundRect(10, 2, getWidth() - 20, getHeight() - 4, 8, 8);
         }
 
-        Color iconColor = active ? UITheme.ACCENT : (iconType == IconType.LOGOUT ? Color.decode("#F87171") : UITheme.TEXT_MUTED_DARK);
+        Color iconColor = active
+                ? UITheme.neonHighlight()
+                : (iconType == IconType.LOGOUT ? UITheme.error() : UITheme.textMutedDark());
         drawIcon(g2, iconColor, 20, (getHeight() - 16) / 2);
 
         g2.dispose();
-        setForeground(active ? UITheme.TEXT_ON_DARK
-                : (iconType == IconType.LOGOUT ? Color.decode("#FCA5A5") : UITheme.TEXT_MUTED_DARK));
+        setForeground(active ? UITheme.textOnDark()
+                : (iconType == IconType.LOGOUT ? UITheme.error() : UITheme.textMutedDark()));
         super.paintComponent(g);
     }
 
