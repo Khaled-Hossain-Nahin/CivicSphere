@@ -13,7 +13,6 @@ import javax.swing.JViewport;
 import javax.swing.Scrollable;
 import javax.swing.SwingUtilities;
 
-
 public class SmoothScrollPane extends JScrollPane {
     private static final int SCROLL_SPEED_PX = 24;
 
@@ -88,10 +87,6 @@ public class SmoothScrollPane extends JScrollPane {
         return false;
     }
 
-    /**
-     * Scrollable vertical container that always tracks viewport width cleanly
-     * without horizontal overflow or layout-induced scroll locks.
-     */
     public static class ScrollablePanel extends JPanel implements Scrollable {
         @Override
         public Dimension getPreferredScrollableViewportSize() {
