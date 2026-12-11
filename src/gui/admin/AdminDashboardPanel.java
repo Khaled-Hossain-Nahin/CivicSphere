@@ -38,17 +38,22 @@ public class AdminDashboardPanel extends JPanel {
     private final CategoryService categoryService;
     private final Consumer<String> onViewComplaint;
     private final Runnable onDataChanged;
+    private final Runnable themeListener = this::refreshTheme;
 
     private final StatCard totalCard = new StatCard("Total Complaints", "0", "System-wide", UITheme.INFO);
     private final StatCard pendingCard = new StatCard("Pending", "0", "Unassigned", UITheme.WARNING);
     private final StatCard assignedCard = new StatCard("Assigned", "0", "Queued for field work", UITheme.INFO);
-    private final StatCard progressCard = new StatCard("In Progress", "0", "Being worked on", UITheme.ACCENT);
+    private final StatCard progressCard = new StatCard("In Progress", "0", "Being worked on", UITheme.accent());
     private final StatCard resolvedCard = new StatCard("Resolved", "0", "Completed", UITheme.SUCCESS);
-    private final StatCard citizensCard = new StatCard("Citizens", "0", "Registered accounts", UITheme.TEXT_PRIMARY);
-    private final StatCard officersCard = new StatCard("Active Officers", "0", "Available for dispatch", UITheme.ACCENT);
+    private final StatCard citizensCard = new StatCard("Citizens", "0", "Registered accounts", UITheme.textPrimary());
+    private final StatCard officersCard = new StatCard("Active Officers", "0", "Available for dispatch", UITheme.accent());
 
     private final SimpleBarChart categoryChart = new SimpleBarChart("Complaints by Category");
     private final SimpleBarChart statusChart = new SimpleBarChart("Complaints by Status");
+
+    private final SmoothScrollPane.ScrollablePanel content;
+    private final SmoothScrollPane scroll;
+    private final List<JLabel> sectionTitleLabels = new ArrayList<JLabel>();
 
     private final DefaultTableModel waitingModel;
     private final DefaultTableModel recentModel;
@@ -66,11 +71,9 @@ public class AdminDashboardPanel extends JPanel {
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout());
-        setBackground(UITheme.BG_PRIMARY);
 
-        SmoothScrollPane.ScrollablePanel content = new SmoothScrollPane.ScrollablePanel();
+        content = new SmoothScrollPane.ScrollablePanel();
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-        content.setBackground(UITheme.BG_PRIMARY);
         content.setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         JPanel row1 = new JPanel(new GridLayout(1, 4, 14, 0));
@@ -146,9 +149,29 @@ public class AdminDashboardPanel extends JPanel {
         bottomGrid.add(wrapTableCard("Recently Registered Users", usersTable, 250));
         content.add(bottomGrid);
 
-        SmoothScrollPane scroll = new SmoothScrollPane(content);
-        scroll.getViewport().setBackground(UITheme.BG_PRIMARY);
+        scroll = new SmoothScrollPane(content);
         add(scroll, BorderLayout.CENTER);
+
+        refreshTheme();
+        UITheme.addThemeListener(themeListener);
+    }
+
+    public void refreshTheme() {
+        setBackground(UITheme.bg());
+        if (content != null) {
+            content.setBackground(UITheme.bg());
+        }
+        if (scroll != null && scroll.getViewport() != null) {
+            scroll.getViewport().setBackground(UITheme.bg());
+        }
+        for (JLabel lbl : sectionTitleLabels) {
+            lbl.setForeground(UITheme.textPrimary());
+        }
+        citizensCard.setForeground(UITheme.textPrimary());
+        categoryChart.repaint();
+        statusChart.repaint();
+        revalidate();
+        repaint();
     }
 
     private RoundedPanel wrapTableCard(String title, ModernTable table, int height) {
@@ -157,8 +180,9 @@ public class AdminDashboardPanel extends JPanel {
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, height));
         card.setPreferredSize(new Dimension(400, height));
         JLabel lbl = new JLabel(title);
-        lbl.setFont(UITheme.FONT_SECTION_TITLE);
-        lbl.setForeground(UITheme.TEXT_PRIMARY);
+        lbl.setFont(UITheme.FONT_SUBTITLE);
+        lbl.setForeground(UITheme.textPrimary());
+        sectionTitleLabels.add(lbl);
         card.add(lbl, BorderLayout.NORTH);
         card.add(ModernTable.wrapInScrollPane(table), BorderLayout.CENTER);
         return card;
