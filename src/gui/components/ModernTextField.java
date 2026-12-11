@@ -1,6 +1,5 @@
 package gui.components;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -22,8 +21,9 @@ public class ModernTextField extends JTextField {
     public ModernTextField(String placeholder) {
         this.placeholder = placeholder;
         setFont(UITheme.FONT_BODY);
-        setForeground(UITheme.TEXT_PRIMARY);
-        setBackground(Color.WHITE);
+        setForeground(UITheme.textPrimary());
+        setCaretColor(UITheme.textPrimary());
+        setBackground(UITheme.cardBg());
         setOpaque(false);
         setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
 
@@ -57,10 +57,10 @@ public class ModernTextField extends JTextField {
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(isEnabled() ? getBackground() : UITheme.BG_PRIMARY);
+        g2.setColor(isEnabled() ? UITheme.cardBg() : UITheme.bgPrimary());
         g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
 
-        g2.setColor(focused ? UITheme.ACCENT : UITheme.BORDER);
+        g2.setColor(focused ? UITheme.neonHighlight() : UITheme.border());
         g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
         g2.dispose();
 
@@ -69,7 +69,7 @@ public class ModernTextField extends JTextField {
         if (getText().isEmpty() && placeholder != null && !placeholder.isEmpty()) {
             Graphics2D gp = (Graphics2D) g.create();
             gp.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            gp.setColor(Color.decode("#94A3B8"));
+            gp.setColor(UITheme.textSecondary());
             gp.setFont(getFont());
             int y = (getHeight() + gp.getFontMetrics().getAscent() - gp.getFontMetrics().getDescent()) / 2;
             gp.drawString(placeholder, 12, y);
