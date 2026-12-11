@@ -156,8 +156,9 @@ public final class UITheme {
     public static final Font FONT_BRAND = new Font(FONT_FAMILY, Font.BOLD, 22);
     public static final Font FONT_PAGE_TITLE = new Font(FONT_FAMILY, Font.BOLD, 22);
     public static final Font FONT_SECTION_TITLE = new Font(FONT_FAMILY, Font.BOLD, 16);
-    public static final Font FONT_STAT_VALUE = new Font(FONT_FAMILY, Font.BOLD, 28);
-    public static final Font FONT_BODY = new Font(FONT_FAMILY, Font.PLAIN, 13);
+public static final Font FONT_STAT_TITLE = new Font(FONT_FAMILY, Font.BOLD, 15);
+public static final Font FONT_STAT_VALUE = new Font(FONT_FAMILY, Font.BOLD, 34);
+public static final Font FONT_STAT_SUB   = new Font(FONT_FAMILY, Font.PLAIN, 13);    public static final Font FONT_BODY = new Font(FONT_FAMILY, Font.PLAIN, 13);
     public static final Font FONT_BODY_BOLD = new Font(FONT_FAMILY, Font.BOLD, 13);
     public static final Font FONT_LABEL = new Font(FONT_FAMILY, Font.BOLD, 12);
     public static final Font FONT_SMALL = new Font(FONT_FAMILY, Font.PLAIN, 12);
