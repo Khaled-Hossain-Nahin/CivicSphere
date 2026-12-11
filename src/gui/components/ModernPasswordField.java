@@ -20,8 +20,9 @@ public class ModernPasswordField extends JPasswordField {
         this.placeholder = placeholder;
         this.defaultEchoChar = getEchoChar();
         setFont(UITheme.FONT_BODY);
-        setForeground(UITheme.TEXT_PRIMARY);
-        setBackground(Color.WHITE);
+        setForeground(UITheme.textPrimary());
+        setCaretColor(UITheme.textPrimary());
+        setBackground(UITheme.cardBg());
         setOpaque(false);
         setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
 
@@ -54,10 +55,10 @@ public class ModernPasswordField extends JPasswordField {
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(getBackground());
+        g2.setColor(isEnabled() ? UITheme.cardBg() : UITheme.bgPrimary());
         g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
 
-        g2.setColor(focused ? UITheme.ACCENT : UITheme.BORDER);
+        g2.setColor(focused ? UITheme.neonHighlight() : UITheme.border());
         g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
         g2.dispose();
 
@@ -66,7 +67,7 @@ public class ModernPasswordField extends JPasswordField {
         if (getPassword().length == 0 && placeholder != null && !placeholder.isEmpty()) {
             Graphics2D gp = (Graphics2D) g.create();
             gp.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            gp.setColor(Color.decode("#94A3B8"));
+            gp.setColor(UITheme.textSecondary());
             gp.setFont(getFont());
             int y = (getHeight() + gp.getFontMetrics().getAscent() - gp.getFontMetrics().getDescent()) / 2;
             gp.drawString(placeholder, 12, y);
