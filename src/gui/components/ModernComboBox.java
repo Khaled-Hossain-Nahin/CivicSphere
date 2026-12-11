@@ -22,8 +22,6 @@ import util.UITheme;
 
 public class ModernComboBox<E> extends JComboBox<E> {
 
-    private final Runnable themeListener = this::applyTheme;
-
     public ModernComboBox() {
         super();
         init();
@@ -40,27 +38,29 @@ public class ModernComboBox<E> extends JComboBox<E> {
         setFocusable(false);
         setUI(new ModernComboBoxUI());
         setRenderer(new ModernComboRenderer());
-        applyTheme();
-        UITheme.addThemeListener(themeListener);
+        setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 6));
     }
 
-    public void applyTheme() {
-        setBackground(UITheme.inputBg());
-        setForeground(UITheme.textPrimary());
-        setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(UITheme.border(), 1, true),
-                BorderFactory.createEmptyBorder(4, 10, 4, 6)
-        ));
-        revalidate();
-        repaint();
+    private Color currentBorderColor() {
+        return UITheme.isDark() ? Color.decode("#263A55") : Color.decode("#CBD5E1");
+    }
+
+    private Color currentSelectColor() {
+        return UITheme.isDark() ? Color.decode("#192D4D") : Color.decode("#EBF0FF");
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(UITheme.inputBg());
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+
+        int w = getWidth();
+        int h = getHeight();
+        g2.setColor(UITheme.cardBg());
+        g2.fillRoundRect(0, 0, w - 1, h - 1, 8, 8);
+        g2.setColor(currentBorderColor());
+        g2.drawRoundRect(0, 0, w - 1, h - 1, 8, 8);
+
         g2.dispose();
         super.paintComponent(g);
     }
@@ -74,20 +74,13 @@ public class ModernComboBox<E> extends JComboBox<E> {
             setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
 
             if (index == -1) {
-                // Selected item shown inside the closed combo box
                 setOpaque(false);
-                setBackground(UITheme.inputBg());
+                setBackground(UITheme.cardBg());
                 setForeground(UITheme.textPrimary());
             } else {
-                // Items inside the open dropdown popup
                 setOpaque(true);
-                if (isSelected) {
-                    setBackground(UITheme.rowSelect());
-                    setForeground(UITheme.textPrimary());
-                } else {
-                    setBackground(UITheme.card());
-                    setForeground(UITheme.textPrimary());
-                }
+                setBackground(isSelected ? currentSelectColor() : UITheme.cardBg());
+                setForeground(UITheme.textPrimary());
             }
             return this;
         }
@@ -101,10 +94,8 @@ public class ModernComboBox<E> extends JComboBox<E> {
                 protected void paintComponent(Graphics g) {
                     Graphics2D g2 = (Graphics2D) g.create();
                     g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                    int w = getWidth();
-                    int h = getHeight();
-                    int cx = w / 2;
-                    int cy = h / 2;
+                    int cx = getWidth() / 2;
+                    int cy = getHeight() / 2;
                     g2.setColor(UITheme.textSecondary());
                     Polygon arrow = new Polygon(
                             new int[]{cx - 4, cx + 4, cx},
@@ -125,50 +116,41 @@ public class ModernComboBox<E> extends JComboBox<E> {
 
         @Override
         public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean hasFocus) {
-            g.setColor(UITheme.inputBg());
+            g.setColor(UITheme.cardBg());
             g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
         }
 
         @Override
+        @SuppressWarnings("unchecked")
         public void paintCurrentValue(Graphics g, Rectangle bounds, boolean hasFocus) {
-            ListCellRenderer<Object> renderer = comboBox.getRenderer();
+            ListCellRenderer<Object> renderer = (ListCellRenderer<Object>) comboBox.getRenderer();
             Component c = renderer.getListCellRendererComponent(
                     listBox, comboBox.getSelectedItem(), -1, false, false);
             c.setFont(comboBox.getFont());
             c.setForeground(UITheme.textPrimary());
-            c.setBackground(UITheme.inputBg());
+            c.setBackground(UITheme.cardBg());
             currentValuePane.paintComponent(g, c, comboBox, bounds.x, bounds.y, bounds.width, bounds.height, false);
         }
 
         @Override
         protected ComboPopup createPopup() {
-            BasicComboPopup popup = new BasicComboPopup(comboBox) {
+            return new BasicComboPopup(comboBox) {
                 @Override
                 protected void configurePopup() {
                     super.configurePopup();
-                    setBorder(BorderFactory.createLineBorder(UITheme.border(), 1));
-                }
-
-                @Override
-                protected void configureList() {
-                    super.configureList();
-                    list.setBackground(UITheme.card());
-                    list.setForeground(UITheme.textPrimary());
-                    list.setSelectionBackground(UITheme.rowSelect());
-                    list.setSelectionForeground(UITheme.textPrimary());
+                    setBorder(BorderFactory.createLineBorder(currentBorderColor(), 1));
                 }
 
                 @Override
                 public void show() {
-                    setBorder(BorderFactory.createLineBorder(UITheme.border(), 1));
-                    list.setBackground(UITheme.card());
+                    setBorder(BorderFactory.createLineBorder(currentBorderColor(), 1));
+                    list.setBackground(UITheme.cardBg());
                     list.setForeground(UITheme.textPrimary());
-                    list.setSelectionBackground(UITheme.rowSelect());
+                    list.setSelectionBackground(currentSelectColor());
                     list.setSelectionForeground(UITheme.textPrimary());
                     super.show();
                 }
             };
-            return popup;
         }
 
         @Override
