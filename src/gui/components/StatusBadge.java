@@ -42,8 +42,8 @@ public class StatusBadge extends JLabel {
 
     public static StatusBadge activeBadge(boolean active) {
         return active
-                ? new StatusBadge("Active", UITheme.SUCCESS, UITheme.SUCCESS_BG)
-                : new StatusBadge("Inactive", UITheme.ERROR, UITheme.ERROR_BG);
+                ? new StatusBadge("Active", UITheme.success(), UITheme.successBg())
+                : new StatusBadge("Inactive", UITheme.error(), UITheme.errorBg());
     }
 
     @Override
