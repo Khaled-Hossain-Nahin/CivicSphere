@@ -46,7 +46,7 @@ public class BrandSidePanel extends JPanel {
 
         g2.setColor(UITheme.TEXT_ON_DARK);
         g2.setFont(new Font(UITheme.FONT_BRAND.getFamily(), Font.BOLD, 30));
-        g2.drawString("CivicTrack", ex, ey + 96);
+        g2.drawString("CivicSphere", ex, ey + 96);
 
         g2.setColor(UITheme.ACCENT);
         g2.setFont(UITheme.FONT_BODY_BOLD);
@@ -74,7 +74,7 @@ public class BrandSidePanel extends JPanel {
         
         g2.setColor(UITheme.TEXT_MUTED_DARK);
         g2.setFont(UITheme.FONT_SMALL);
-        g2.drawString("CivicTrack Desktop Platform  -  v1.0", ex, h - 32);
+        g2.drawString("CivicSphere Desktop Platform  -  v1.0", ex, h - 32);
         g2.dispose();
     }
 
