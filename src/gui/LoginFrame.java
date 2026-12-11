@@ -38,7 +38,7 @@ public class LoginFrame extends JFrame {
 
     public LoginFrame(AuthService authService, UserService userService,
                       CategoryService categoryService, ComplaintService complaintService) {
-        super("CivicTrack - Sign In");
+        super("Civic Sphere - Sign In");
         this.authService = authService;
         this.userService = userService;
         this.categoryService = categoryService;
@@ -81,7 +81,7 @@ public class LoginFrame extends JFrame {
         gbc.insets = new Insets(0, 0, 4, 0);
         formCard.add(heading, gbc);
 
-        JLabel sub = new JLabel("Sign in to access your CivicTrack dashboard.");
+        JLabel sub = new JLabel("Sign in to access your Civic Sphere dashboard.");
         sub.setFont(UITheme.FONT_BODY);
         sub.setForeground(UITheme.TEXT_SECONDARY);
         gbc.gridy = row++;
