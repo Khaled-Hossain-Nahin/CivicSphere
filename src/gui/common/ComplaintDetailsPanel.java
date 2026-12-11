@@ -49,10 +49,13 @@ public class ComplaintDetailsPanel extends JPanel {
     private final Runnable onBack;
     private final Runnable onDataChanged;
     private final Consumer<Complaint> onEditComplaint;
+    private final Runnable themeListener = this::refreshTheme;
 
     private Complaint currentComplaint;
+    private String draftNote = "";
     private final SmoothScrollPane.ScrollablePanel bodyContainer = new SmoothScrollPane.ScrollablePanel();
     private final SmoothScrollPane scrollPane;
+    private JTextArea activeNoteArea;
 
     public ComplaintDetailsPanel(ComplaintService complaintService, UserService userService,
                                  CategoryService categoryService, Runnable onBack,
@@ -74,11 +77,31 @@ public class ComplaintDetailsPanel extends JPanel {
         scrollPane = new SmoothScrollPane(bodyContainer);
         scrollPane.getViewport().setBackground(UITheme.bgPrimary());
         add(scrollPane, BorderLayout.CENTER);
+
+        UITheme.addThemeListener(themeListener);
+    }
+
+    public void refreshTheme() {
+        setBackground(UITheme.bgPrimary());
+        bodyContainer.setBackground(UITheme.bgPrimary());
+        scrollPane.getViewport().setBackground(UITheme.bgPrimary());
+        if (currentComplaint != null) {
+            if (activeNoteArea != null) {
+                draftNote = activeNoteArea.getText();
+            }
+            int vPos = scrollPane.getVerticalScrollBar().getValue();
+            renderComplaint();
+            SwingUtilities.invokeLater(() -> scrollPane.getVerticalScrollBar().setValue(vPos));
+        } else {
+            revalidate();
+            repaint();
+        }
     }
 
     public void loadComplaint(String complaintId) {
         try {
             this.currentComplaint = complaintService.getComplaintById(complaintId);
+            this.draftNote = "";
             renderComplaint();
             scrollPane.scrollToTop();
         } catch (Exception ex) {
@@ -92,6 +115,8 @@ public class ComplaintDetailsPanel extends JPanel {
         bodyContainer.setBackground(UITheme.bgPrimary());
         scrollPane.getViewport().setBackground(UITheme.bgPrimary());
         bodyContainer.removeAll();
+        activeNoteArea = null;
+
         if (currentComplaint == null) {
             bodyContainer.revalidate();
             bodyContainer.repaint();
@@ -286,7 +311,7 @@ public class ComplaintDetailsPanel extends JPanel {
 
     private void openMediaFile(File file, boolean isImage) {
         if (!file.exists()) {
-            Dialogs.showError(this, "File Not Found", "The attached file could not be found at:" + file.getPath());
+            Dialogs.showError(this, "File Not Found", "The attached file could not be found at: " + file.getPath());
             return;
         }
         if (isImage) {
@@ -315,10 +340,10 @@ public class ComplaintDetailsPanel extends JPanel {
             if (Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().open(file);
             } else {
-                Dialogs.showWarning(this, "Unsupported", "Desktop media player launch is not supported on this OS.File path: " + file.getAbsolutePath());
+                Dialogs.showWarning(this, "Unsupported", "Desktop media player launch is not supported on this OS. File path: " + file.getAbsolutePath());
             }
         } catch (Exception ex) {
-            Dialogs.showError(this, "Unable to Open Video", "Could not launch system video player:" + ex.getMessage());
+            Dialogs.showError(this, "Unable to Open Video", "Could not launch system video player: " + ex.getMessage());
         }
     }
 
@@ -407,7 +432,8 @@ public class ComplaintDetailsPanel extends JPanel {
         noteLbl.setForeground(UITheme.textPrimary());
         form.add(noteLbl, BorderLayout.NORTH);
 
-        JTextArea noteArea = new JTextArea(4, 40);
+        JTextArea noteArea = new JTextArea(draftNote, 4, 40);
+        activeNoteArea = noteArea;
         noteArea.setFont(UITheme.FONT_BODY);
         noteArea.setBackground(UITheme.bgPrimary());
         noteArea.setForeground(UITheme.textPrimary());
