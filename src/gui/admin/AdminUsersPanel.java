@@ -47,7 +47,6 @@ public class AdminUsersPanel extends JPanel {
         setBackground(UITheme.BG_PRIMARY);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
-        // Toolbar
         RoundedPanel toolbar = new RoundedPanel(new BorderLayout(), 12);
         toolbar.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
 
@@ -74,7 +73,6 @@ public class AdminUsersPanel extends JPanel {
         toolbar.add(btns, BorderLayout.EAST);
         add(toolbar, BorderLayout.NORTH);
 
-        // Citizens Tab
         String[] citizenCols = {"User ID", "Full Name", "Email", "Role", "Status", "Registered Date"};
         citizenModel = new DefaultTableModel(citizenCols, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
@@ -82,7 +80,6 @@ public class AdminUsersPanel extends JPanel {
         citizenTable = new ModernTable(citizenModel);
         citizenTable.setActiveBadgeColumn(4);
 
-        // Officers Tab
         String[] officerCols = {"User ID", "Full Name", "Email", "Department", "Status", "Registered Date"};
         officerModel = new DefaultTableModel(officerCols, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
