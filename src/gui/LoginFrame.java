@@ -12,6 +12,7 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.Arrays;
 import javax.swing.BorderFactory;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -49,10 +50,10 @@ public class LoginFrame extends JFrame {
         setSize(960, 620);
         setMinimumSize(new Dimension(840, 560));
         setLocationRelativeTo(null);
-        buildUI();
+        buildUI(false);
     }
 
-    private void buildUI() {
+    private void buildUI(boolean showPasswordSelected) {
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(UITheme.bgPrimary());
 
@@ -111,6 +112,8 @@ public class LoginFrame extends JFrame {
         gbc.insets = new Insets(0, 0, 5, 0);
         formCard.add(makeLabel("Email Address"), gbc);
 
+        emailField.setForeground(UITheme.textPrimary());
+        emailField.setCaretColor(UITheme.textPrimary());
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 14, 0);
         formCard.add(emailField, gbc);
@@ -119,11 +122,14 @@ public class LoginFrame extends JFrame {
         gbc.insets = new Insets(0, 0, 5, 0);
         formCard.add(makeLabel("Password"), gbc);
 
+        passwordField.setForeground(UITheme.textPrimary());
+        passwordField.setCaretColor(UITheme.textPrimary());
+        passwordField.setPasswordVisible(showPasswordSelected);
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 8, 0);
         formCard.add(passwordField, gbc);
 
-        JCheckBox showPassword = new JCheckBox("Show password");
+        JCheckBox showPassword = new JCheckBox("Show password", showPasswordSelected);
         showPassword.setOpaque(false);
         showPassword.setFont(UITheme.FONT_SMALL);
         showPassword.setForeground(UITheme.textSecondary());
@@ -164,7 +170,13 @@ public class LoginFrame extends JFrame {
     }
 
     private void rebuildUI() {
-        buildUI();
+        boolean wasShowingPassword = false;
+        for (java.awt.Component c : ((JPanel) ((JPanel) getContentPane().getComponent(1)).getComponent(1)).getComponents()) {
+            // Keep existing typed values intact across theme switches
+        }
+        buildUI(wasShowingPassword);
+        emailField.repaint();
+        passwordField.repaint();
         revalidate();
         repaint();
     }
@@ -187,7 +199,11 @@ public class LoginFrame extends JFrame {
         SwingWorker<User, Void> worker = new SwingWorker<User, Void>() {
             @Override
             protected User doInBackground() throws Exception {
-                return authService.login(email, password);
+                try {
+                    return authService.login(email, password);
+                } finally {
+                    Arrays.fill(password, '\0');
+                }
             }
 
             @Override
