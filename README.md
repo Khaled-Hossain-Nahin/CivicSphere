@@ -44,21 +44,4 @@ Created automatically on first startup:
 - **Password:** `Admin@123`
 - On first login, CivicTrack requires changing this default password before opening the Admin Control Panel.
 
-## 9. How to Run in NetBeans 8.2 (JDK 8)
-### Option A — Import Directly into a New NetBeans 8.2 Project (Recommended)
-1. Unzip `CivicTrack-NetBeans82.zip`.
-2. Open **NetBeans 8.2** -> **File -> New Project -> Java -> Java Application**.
-3. Name it `CivicTrack` and **uncheck** *Create Main Class*.
-4. Copy the extracted `src/` folder contents directly into your new project's `src/` folder (replace/merge).
-5. Right-click the project -> **Properties -> Run -> Main Class -> Browse** -> select `Main` -> **OK**.
-6. Press **F6** (Run Project).
 
-### Option B — Open Directly
-1. Unzip `CivicTrack-NetBeans82.zip`.
-2. In NetBeans 8.2, click **File -> Open Project**, select the extracted `CivicTrack` folder, and press **F6**.
-
-## 10. How to Reset Local Application Data
-Close CivicTrack and delete the `data/` folder inside the project directory. On the next launch, default categories and the initial administrator account will be regenerated automatically.
-
-## 11. Running the Automated Verification Suite
-In NetBeans 8.2, expand `Source Packages -> test`, right-click `SystemVerificationTest.java`, and select **Run File** (`Shift + F6`). All 11 workflow, permission, and serialization persistence checks will execute and print `[PASS]`/`[FAIL]` in the Output window.
