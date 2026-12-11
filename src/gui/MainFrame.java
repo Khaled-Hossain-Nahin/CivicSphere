@@ -67,7 +67,7 @@ public class MainFrame extends JFrame {
 
     public MainFrame(AuthService authService, UserService userService,
                      CategoryService categoryService, ComplaintService complaintService) {
-        super("CivicTrack - Smart Community Reporting System");
+        super("Civic Sphere" - Smart Community Reporting System");
         this.authService = authService;
         this.userService = userService;
         this.categoryService = categoryService;
@@ -95,7 +95,7 @@ public class MainFrame extends JFrame {
         brandBox.setOpaque(false);
         brandBox.setLayout(new BoxLayout(brandBox, BoxLayout.Y_AXIS));
         brandBox.setBorder(BorderFactory.createEmptyBorder(24, 22, 24, 18));
-        JLabel brandTitle = new JLabel("CivicTrack");
+        JLabel brandTitle = new JLabel("Civic Sphere");
         brandTitle.setFont(UITheme.FONT_BRAND);
         brandTitle.setForeground(UITheme.TEXT_ON_DARK);
         JLabel brandSub = new JLabel("Smart Community System");
@@ -302,7 +302,7 @@ public class MainFrame extends JFrame {
         for (Map.Entry<String, SidebarNavItem> entry : navButtons.entrySet()) {
             entry.getValue().setActive(entry.getKey().equals(cardKey));
         }
-        topTitleLabel.setText(pageTitles.getOrDefault(cardKey, "CivicTrack"));
+        topTitleLabel.setText(pageTitles.getOrDefault(cardKey, "Civic Sphere"));
         topSubLabel.setText(pageSubtitles.getOrDefault(cardKey, ""));
 
         if (!"CITIZEN_SUBMIT".equals(cardKey)) {
@@ -328,7 +328,7 @@ public class MainFrame extends JFrame {
     }
 
     private void handleLogout() {
-        if (!Dialogs.confirm(this, "Log Out", "Are you sure you want to log out of CivicTrack?")) {
+        if (!Dialogs.confirm(this, "Log Out", "Are you sure you want to log out of Civic Sphere?")) {
             return;
         }
         authService.logout();
