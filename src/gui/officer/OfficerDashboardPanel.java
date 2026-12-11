@@ -31,10 +31,13 @@ public class OfficerDashboardPanel extends JPanel {
     private final Consumer<String> onViewComplaint;
     private final boolean historyOnly;
 
-    private final StatCard totalCard = new StatCard("Total Assigned", "0", "All assigned cases", UITheme.INFO);
-    private final StatCard pendingCard = new StatCard("Needs Attention", "0", "Newly assigned work", UITheme.WARNING);
-    private final StatCard progressCard = new StatCard("In Progress", "0", "Active field work", UITheme.ACCENT);
-    private final StatCard resolvedCard = new StatCard("Resolved", "0", "Completed cases", UITheme.SUCCESS);
+    private final StatCard totalCard = new StatCard("Total Assigned", "0", "All assigned cases", UITheme.info());
+    private final StatCard pendingCard = new StatCard("Needs Attention", "0", "Newly assigned work", UITheme.warning());
+    private final StatCard progressCard = new StatCard("In Progress", "0", "Active field work", UITheme.neonHighlight());
+    private final StatCard resolvedCard = new StatCard("Resolved", "0", "Completed cases", UITheme.success());
+
+    private final RoundedPanel filterBar;
+    private final RoundedPanel tableCard;
 
     private final ModernTextField searchField = new ModernTextField("Search by ID or location...");
     private final ModernComboBox<Object> statusFilter = new ModernComboBox<Object>();
@@ -51,7 +54,7 @@ public class OfficerDashboardPanel extends JPanel {
         this.historyOnly = historyOnly;
 
         setLayout(new BorderLayout(0, 18));
-        setBackground(UITheme.BG_PRIMARY);
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         JPanel top = new JPanel(new BorderLayout(0, 14));
@@ -67,7 +70,8 @@ public class OfficerDashboardPanel extends JPanel {
             top.add(statsGrid, BorderLayout.NORTH);
         }
 
-        RoundedPanel filterBar = new RoundedPanel(new FlowLayout(FlowLayout.LEFT, 10, 10), 12);
+        filterBar = new RoundedPanel(new FlowLayout(FlowLayout.LEFT, 10, 10), 12);
+        filterBar.setBackground(UITheme.cardBg());
         searchField.setPreferredSize(new Dimension(260, 38));
         searchField.addActionListener(e -> applyFilters());
         filterBar.add(searchField);
@@ -98,7 +102,8 @@ public class OfficerDashboardPanel extends JPanel {
         top.add(filterBar, BorderLayout.SOUTH);
         add(top, BorderLayout.NORTH);
 
-        RoundedPanel tableCard = new RoundedPanel(new BorderLayout(), 12);
+        tableCard = new RoundedPanel(new BorderLayout(), 12);
+        tableCard.setBackground(UITheme.cardBg());
         tableCard.setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
 
         String[] cols = {"Complaint ID", "Category", "Location", "Assigned Date", "Status", "Action"};
@@ -122,6 +127,10 @@ public class OfficerDashboardPanel extends JPanel {
     }
 
     public void refreshData() {
+        setBackground(UITheme.bgPrimary());
+        filterBar.setBackground(UITheme.cardBg());
+        tableCard.setBackground(UITheme.cardBg());
+
         Object prevCat = categoryFilter.getSelectedItem();
         categoryFilter.removeAllItems();
         categoryFilter.addItem("All Categories");
