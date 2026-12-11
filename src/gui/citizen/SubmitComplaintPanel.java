@@ -7,7 +7,6 @@ import gui.components.ModernTextField;
 import gui.components.RoundedPanel;
 import gui.components.SmoothScrollPane;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
@@ -63,21 +62,22 @@ public class SubmitComplaintPanel extends JPanel {
         this.onCancel = onCancel;
 
         setLayout(new BorderLayout());
-        setBackground(UITheme.BG_PRIMARY);
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
         buildUI();
     }
 
     private void buildUI() {
         RoundedPanel card = new RoundedPanel(new BorderLayout(0, 14), 12);
+        card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(24, 28, 22, 28));
 
         JPanel header = new JPanel(new BorderLayout(0, 4));
         header.setOpaque(false);
         titleLabel.setFont(UITheme.FONT_PAGE_TITLE);
-        titleLabel.setForeground(UITheme.TEXT_PRIMARY);
+        titleLabel.setForeground(UITheme.textPrimary());
         subtitleLabel.setFont(UITheme.FONT_BODY);
-        subtitleLabel.setForeground(UITheme.TEXT_SECONDARY);
+        subtitleLabel.setForeground(UITheme.textSecondary());
         header.add(titleLabel, BorderLayout.NORTH);
         header.add(subtitleLabel, BorderLayout.SOUTH);
         card.add(header, BorderLayout.NORTH);
@@ -111,7 +111,7 @@ public class SubmitComplaintPanel extends JPanel {
         descHeader.setOpaque(false);
         descHeader.add(makeLabel("Detailed Description *"), BorderLayout.WEST);
         charCountLabel.setFont(UITheme.FONT_SMALL);
-        charCountLabel.setForeground(UITheme.TEXT_SECONDARY);
+        charCountLabel.setForeground(UITheme.textSecondary());
         descHeader.add(charCountLabel, BorderLayout.EAST);
 
         gbc.gridy = row++;
@@ -119,7 +119,9 @@ public class SubmitComplaintPanel extends JPanel {
         form.add(descHeader, gbc);
 
         descArea.setFont(UITheme.FONT_BODY);
-        descArea.setForeground(UITheme.TEXT_PRIMARY);
+        descArea.setBackground(UITheme.bgPrimary());
+        descArea.setForeground(UITheme.textPrimary());
+        descArea.setCaretColor(UITheme.textPrimary());
         descArea.setLineWrap(true);
         descArea.setWrapStyleWord(true);
         descArea.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
@@ -127,7 +129,7 @@ public class SubmitComplaintPanel extends JPanel {
             private void update() {
                 int len = descArea.getText().length();
                 charCountLabel.setText(len + " / " + Validator.MAX_DESCRIPTION_LENGTH);
-                charCountLabel.setForeground(len > Validator.MAX_DESCRIPTION_LENGTH ? UITheme.ERROR : UITheme.TEXT_SECONDARY);
+                charCountLabel.setForeground(len > Validator.MAX_DESCRIPTION_LENGTH ? UITheme.error() : UITheme.textSecondary());
             }
             @Override public void insertUpdate(DocumentEvent e) { update(); }
             @Override public void removeUpdate(DocumentEvent e) { update(); }
@@ -135,14 +137,13 @@ public class SubmitComplaintPanel extends JPanel {
         });
 
         JScrollPane descScroll = new JScrollPane(descArea);
-        descScroll.setBorder(BorderFactory.createLineBorder(UITheme.BORDER, 1, true));
+        descScroll.setBorder(BorderFactory.createLineBorder(UITheme.border(), 1, true));
         descScroll.setPreferredSize(new Dimension(500, 125));
 
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 14, 0);
         form.add(descScroll, gbc);
 
-       
         JPanel mediaHeader = new JPanel(new BorderLayout());
         mediaHeader.setOpaque(false);
         mediaHeader.add(makeLabel("Evidence Photos / Videos (Optional — JPG, PNG, GIF, MP4, MOV, AVI, MKV)"), BorderLayout.WEST);
@@ -158,9 +159,9 @@ public class SubmitComplaintPanel extends JPanel {
         form.add(mediaHeader, gbc);
 
         attachmentsListPanel.setLayout(new BoxLayout(attachmentsListPanel, BoxLayout.Y_AXIS));
-        attachmentsListPanel.setBackground(UITheme.BG_PRIMARY);
+        attachmentsListPanel.setBackground(UITheme.bgPrimary());
         attachmentsListPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(UITheme.BORDER, 1, true),
+                BorderFactory.createLineBorder(UITheme.border(), 1, true),
                 BorderFactory.createEmptyBorder(8, 12, 8, 12)
         ));
         renderAttachmentList();
@@ -170,13 +171,13 @@ public class SubmitComplaintPanel extends JPanel {
         form.add(attachmentsListPanel, gbc);
 
         errorLabel.setFont(UITheme.FONT_SMALL);
-        errorLabel.setForeground(UITheme.ERROR);
+        errorLabel.setForeground(UITheme.error());
         gbc.gridy = row;
         gbc.insets = new Insets(0, 0, 4, 0);
         form.add(errorLabel, gbc);
 
         SmoothScrollPane formScroll = new SmoothScrollPane(form);
-        formScroll.getViewport().setBackground(UITheme.CARD_BG);
+        formScroll.getViewport().setBackground(UITheme.cardBg());
         card.add(formScroll, BorderLayout.CENTER);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
@@ -229,11 +230,12 @@ public class SubmitComplaintPanel extends JPanel {
     }
 
     private void renderAttachmentList() {
+        attachmentsListPanel.setBackground(UITheme.bgPrimary());
         attachmentsListPanel.removeAll();
         if (selectedFiles.isEmpty()) {
             JLabel empty = new JLabel("No photos or videos attached yet.");
             empty.setFont(UITheme.FONT_SMALL);
-            empty.setForeground(UITheme.TEXT_SECONDARY);
+            empty.setForeground(UITheme.textSecondary());
             attachmentsListPanel.add(empty);
         } else {
             for (int i = 0; i < selectedFiles.size(); i++) {
@@ -246,12 +248,12 @@ public class SubmitComplaintPanel extends JPanel {
                 String tag = MediaStorageUtil.isVideoFile(f.getName()) ? "[VIDEO] " : "[IMAGE] ";
                 JLabel nameLbl = new JLabel(tag + f.getName());
                 nameLbl.setFont(UITheme.FONT_SMALL);
-                nameLbl.setForeground(UITheme.TEXT_PRIMARY);
+                nameLbl.setForeground(UITheme.textPrimary());
                 row.add(nameLbl, BorderLayout.CENTER);
 
                 ModernButton removeBtn = new ModernButton("Remove", ModernButton.Variant.GHOST);
                 removeBtn.setFont(UITheme.FONT_BADGE);
-                removeBtn.setForeground(UITheme.ERROR);
+                removeBtn.setForeground(UITheme.error());
                 removeBtn.setPreferredSize(new Dimension(78, 26));
                 removeBtn.addActionListener(e -> {
                     selectedFiles.remove(idx);
@@ -272,7 +274,7 @@ public class SubmitComplaintPanel extends JPanel {
     private JLabel makeLabel(String text) {
         JLabel l = new JLabel(text);
         l.setFont(UITheme.FONT_LABEL);
-        l.setForeground(UITheme.TEXT_PRIMARY);
+        l.setForeground(UITheme.textPrimary());
         return l;
     }
 

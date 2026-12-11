@@ -43,6 +43,7 @@ public class MyComplaintsPanel extends JPanel {
     private final List<Complaint> displayedList = new ArrayList<Complaint>();
     private final CardLayout contentCards = new CardLayout();
     private final JPanel tableOrEmpty = new JPanel(contentCards);
+    private final JPanel emptyPanel = new JPanel(new GridBagLayout());
 
     public MyComplaintsPanel(ComplaintService complaintService, CategoryService categoryService,
                              UserService userService, Consumer<String> onViewComplaint, Runnable onReportClicked) {
@@ -53,10 +54,11 @@ public class MyComplaintsPanel extends JPanel {
         this.onReportClicked = onReportClicked;
 
         setLayout(new BorderLayout(0, 16));
-        setBackground(UITheme.BG_PRIMARY);
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         RoundedPanel filterCard = new RoundedPanel(new FlowLayout(FlowLayout.LEFT, 10, 10), 12);
+        filterCard.setBackground(UITheme.cardBg());
         filterCard.setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
 
         searchField.setPreferredSize(new Dimension(280, 38));
@@ -89,6 +91,7 @@ public class MyComplaintsPanel extends JPanel {
         add(filterCard, BorderLayout.NORTH);
 
         RoundedPanel listCard = new RoundedPanel(new BorderLayout(), 12);
+        listCard.setBackground(UITheme.cardBg());
         listCard.setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
 
         String[] cols = {"Complaint ID", "Category", "Location", "Date Submitted", "Assigned Officer", "Current Status", "Action"};
@@ -107,18 +110,17 @@ public class MyComplaintsPanel extends JPanel {
             }
         });
 
-        JPanel emptyPanel = new JPanel(new GridBagLayout());
-        emptyPanel.setBackground(UITheme.CARD_BG);
+        emptyPanel.setBackground(UITheme.cardBg());
         JPanel emptyBox = new JPanel();
         emptyBox.setOpaque(false);
         emptyBox.setLayout(new BoxLayout(emptyBox, BoxLayout.Y_AXIS));
         JLabel emptyTitle = new JLabel("No Complaints Found");
         emptyTitle.setFont(UITheme.FONT_SECTION_TITLE);
-        emptyTitle.setForeground(UITheme.TEXT_PRIMARY);
+        emptyTitle.setForeground(UITheme.textPrimary());
         emptyTitle.setAlignmentX(CENTER_ALIGNMENT);
         JLabel emptySub = new JLabel("You have not submitted any complaints matching the current criteria.");
         emptySub.setFont(UITheme.FONT_BODY);
-        emptySub.setForeground(UITheme.TEXT_SECONDARY);
+        emptySub.setForeground(UITheme.textSecondary());
         emptySub.setAlignmentX(CENTER_ALIGNMENT);
         ModernButton reportNow = new ModernButton("Report a Problem", ModernButton.Variant.PRIMARY);
         reportNow.setAlignmentX(CENTER_ALIGNMENT);
@@ -138,6 +140,8 @@ public class MyComplaintsPanel extends JPanel {
     }
 
     public void refreshData() {
+        setBackground(UITheme.bgPrimary());
+        emptyPanel.setBackground(UITheme.cardBg());
         Object prevCat = categoryFilter.getSelectedItem();
         categoryFilter.removeAllItems();
         categoryFilter.addItem("All Categories");

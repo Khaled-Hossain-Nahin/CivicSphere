@@ -33,10 +33,10 @@ public class CitizenDashboardPanel extends JPanel {
     private final Consumer<String> onViewComplaint;
 
     private final JLabel welcomeLabel = new JLabel();
-    private final StatCard totalCard = new StatCard("Total Complaints", "0", "All submitted reports", UITheme.INFO);
-    private final StatCard pendingCard = new StatCard("Pending", "0", "Awaiting assignment", UITheme.WARNING);
-    private final StatCard progressCard = new StatCard("In Progress", "0", "Assigned or active work", UITheme.ACCENT);
-    private final StatCard resolvedCard = new StatCard("Resolved", "0", "Completed issues", UITheme.SUCCESS);
+    private final StatCard totalCard = new StatCard("Total Complaints", "0", "All submitted reports", UITheme.info());
+    private final StatCard pendingCard = new StatCard("Pending", "0", "Awaiting assignment", UITheme.warning());
+    private final StatCard progressCard = new StatCard("In Progress", "0", "Assigned or active work", UITheme.neonHighlight());
+    private final StatCard resolvedCard = new StatCard("Resolved", "0", "Completed issues", UITheme.success());
 
     private final DefaultTableModel tableModel;
     private final List<Complaint> recentList = new ArrayList<Complaint>();
@@ -49,20 +49,21 @@ public class CitizenDashboardPanel extends JPanel {
         this.onViewComplaint = onViewComplaint;
 
         setLayout(new BorderLayout(0, 20));
-        setBackground(UITheme.BG_PRIMARY);
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         RoundedPanel banner = new RoundedPanel(new BorderLayout(16, 0), 12);
+        banner.setBackground(UITheme.cardBg());
         banner.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
         JPanel bannerText = new JPanel();
         bannerText.setOpaque(false);
         bannerText.setLayout(new BoxLayout(bannerText, BoxLayout.Y_AXIS));
         welcomeLabel.setFont(UITheme.FONT_PAGE_TITLE);
-        welcomeLabel.setForeground(UITheme.TEXT_PRIMARY);
+        welcomeLabel.setForeground(UITheme.textPrimary());
         JLabel sub = new JLabel("Help keep your neighborhood safe and clean by reporting local problems.");
         sub.setFont(UITheme.FONT_BODY);
-        sub.setForeground(UITheme.TEXT_SECONDARY);
+        sub.setForeground(UITheme.textSecondary());
         bannerText.add(welcomeLabel);
         bannerText.add(Box.createVerticalStrut(4));
         bannerText.add(sub);
@@ -87,11 +88,12 @@ public class CitizenDashboardPanel extends JPanel {
         add(topSection, BorderLayout.NORTH);
 
         RoundedPanel tableCard = new RoundedPanel(new BorderLayout(0, 12), 12);
+        tableCard.setBackground(UITheme.cardBg());
         tableCard.setBorder(BorderFactory.createEmptyBorder(18, 20, 18, 20));
 
         JLabel tableTitle = new JLabel("Recent Complaints");
         tableTitle.setFont(UITheme.FONT_SECTION_TITLE);
-        tableTitle.setForeground(UITheme.TEXT_PRIMARY);
+        tableTitle.setForeground(UITheme.textPrimary());
         tableCard.add(tableTitle, BorderLayout.NORTH);
 
         String[] cols = {"Complaint ID", "Category", "Location", "Date Submitted", "Status", "Action"};
@@ -115,6 +117,7 @@ public class CitizenDashboardPanel extends JPanel {
     }
 
     public void refreshData() {
+        setBackground(UITheme.bgPrimary());
         User current = Session.getCurrentUser();
         if (current != null) {
             welcomeLabel.setText("Welcome back, " + current.getFullName());
