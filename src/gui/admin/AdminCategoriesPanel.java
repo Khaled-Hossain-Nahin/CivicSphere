@@ -26,26 +26,27 @@ import util.UITheme;
 public class AdminCategoriesPanel extends JPanel {
     private final CategoryService categoryService;
     private final Runnable onDataChanged;
+    private final Runnable themeListener = this::refreshTheme;
 
     private final DefaultTableModel tableModel;
     private final ModernTable table;
     private final List<Category> categoryList = new ArrayList<Category>();
+
+    private final JLabel titleLabel;
 
     public AdminCategoriesPanel(CategoryService categoryService, Runnable onDataChanged) {
         this.categoryService = categoryService;
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout(0, 16));
-        setBackground(UITheme.BG_PRIMARY);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         RoundedPanel toolbar = new RoundedPanel(new BorderLayout(), 12);
         toolbar.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
 
-        JLabel title = new JLabel("Complaint Categories");
-        title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
-        toolbar.add(title, BorderLayout.WEST);
+        titleLabel = new JLabel("Complaint Categories");
+        titleLabel.setFont(UITheme.FONT_SUBTITLE);
+        toolbar.add(titleLabel, BorderLayout.WEST);
 
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         btns.setOpaque(false);
@@ -77,6 +78,18 @@ public class AdminCategoriesPanel extends JPanel {
 
         card.add(ModernTable.wrapInScrollPane(table), BorderLayout.CENTER);
         add(card, BorderLayout.CENTER);
+
+        refreshTheme();
+        UITheme.addThemeListener(themeListener);
+    }
+
+    public void refreshTheme() {
+        setBackground(UITheme.bg());
+        if (titleLabel != null) {
+            titleLabel.setForeground(UITheme.textPrimary());
+        }
+        revalidate();
+        repaint();
     }
 
     private Category getSelectedCategory() {
@@ -123,7 +136,7 @@ public class AdminCategoriesPanel extends JPanel {
         dlg.setResizable(false);
 
         JPanel root = new JPanel(new BorderLayout(0, 12));
-        root.setBackground(UITheme.CARD_BG);
+        root.setBackground(UITheme.card());
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
         JPanel form = new JPanel(new GridBagLayout());
@@ -143,7 +156,8 @@ public class AdminCategoriesPanel extends JPanel {
         int row = 0;
         gbc.gridy = row++; gbc.insets = new Insets(4, 0, 4, 0);
         JLabel nLbl = new JLabel("Category Name *");
-        nLbl.setFont(UITheme.FONT_LABEL);
+        nLbl.setFont(UITheme.FONT_BOLD);
+        nLbl.setForeground(UITheme.textPrimary());
         form.add(nLbl, gbc);
 
         gbc.gridy = row++; gbc.insets = new Insets(0, 0, 12, 0);
@@ -151,7 +165,8 @@ public class AdminCategoriesPanel extends JPanel {
 
         gbc.gridy = row++; gbc.insets = new Insets(4, 0, 4, 0);
         JLabel dLbl = new JLabel("Description");
-        dLbl.setFont(UITheme.FONT_LABEL);
+        dLbl.setFont(UITheme.FONT_BOLD);
+        dLbl.setForeground(UITheme.textPrimary());
         form.add(dLbl, gbc);
 
         gbc.gridy = row; gbc.insets = new Insets(0, 0, 8, 0);
@@ -190,7 +205,7 @@ public class AdminCategoriesPanel extends JPanel {
         categoryList.clear();
         categoryList.addAll(categoryService.getAllCategories());
         tableModel.setRowCount(0);
-        for(Category c : categoryList) {
+        for (Category c : categoryList) {
             tableModel.addRow(new Object[]{
                     c.getId(), c.getName(), c.getDescription(), c.isActive(), UITheme.formatDate(c.getCreatedAt())
             });
