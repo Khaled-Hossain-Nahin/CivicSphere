@@ -21,6 +21,7 @@ import javax.swing.table.DefaultTableModel;
 import model.Category;
 import model.Complaint;
 import model.ComplaintStatus;
+import model.Officer;
 import model.Role;
 import model.User;
 import service.CategoryService;
@@ -34,7 +35,9 @@ public class AdminComplaintsPanel extends JPanel {
     private final CategoryService categoryService;
     private final Consumer<String> onViewComplaint;
     private final Runnable onDataChanged;
-    private final Runnable themeListener = this::refreshTheme;
+
+    private final RoundedPanel filterCard;
+    private final RoundedPanel tableCard;
 
     private final ModernTextField searchField = new ModernTextField("Search by ID or location...");
     private final ModernComboBox<Object> statusFilter = new ModernComboBox<Object>();
@@ -55,9 +58,11 @@ public class AdminComplaintsPanel extends JPanel {
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout(0, 16));
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
-        RoundedPanel filterCard = new RoundedPanel(new FlowLayout(FlowLayout.LEFT, 10, 10), 12);
+        filterCard = new RoundedPanel(new FlowLayout(FlowLayout.LEFT, 10, 10), 12);
+        filterCard.setBackground(UITheme.cardBg());
         searchField.setPreferredSize(new Dimension(220, 38));
         searchField.addActionListener(e -> applyFilters());
 
@@ -94,7 +99,8 @@ public class AdminComplaintsPanel extends JPanel {
         filterCard.add(assignBtn);
         add(filterCard, BorderLayout.NORTH);
 
-        RoundedPanel tableCard = new RoundedPanel(new BorderLayout(), 12);
+        tableCard = new RoundedPanel(new BorderLayout(), 12);
+        tableCard.setBackground(UITheme.cardBg());
         tableCard.setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
 
         String[] cols = {"Complaint ID", "Citizen", "Category", "Location", "Assigned Officer", "Submitted", "Status", "Action"};
@@ -112,15 +118,6 @@ public class AdminComplaintsPanel extends JPanel {
 
         tableCard.add(ModernTable.wrapInScrollPane(table), BorderLayout.CENTER);
         add(tableCard, BorderLayout.CENTER);
-
-        refreshTheme();
-        UITheme.addThemeListener(themeListener);
-    }
-
-    public void refreshTheme() {
-        setBackground(UITheme.bg());
-        revalidate();
-        repaint();
     }
 
     private void assignSelected() {
@@ -143,6 +140,10 @@ public class AdminComplaintsPanel extends JPanel {
     }
 
     public void refreshData() {
+        setBackground(UITheme.bgPrimary());
+        filterCard.setBackground(UITheme.cardBg());
+        tableCard.setBackground(UITheme.cardBg());
+
         Object prevCat = categoryFilter.getSelectedItem();
         categoryFilter.removeAllItems();
         categoryFilter.addItem("All Categories");
@@ -177,8 +178,8 @@ public class AdminComplaintsPanel extends JPanel {
             Object offSel = officerFilter.getSelectedItem();
             if ("Unassigned".equals(offSel)) {
                 officerId = "UNASSIGNED";
-            } else if (offSel instanceof User) {
-                officerId = ((User) offSel).getId();
+            } else if (offSel instanceof Officer) {
+                officerId = ((Officer) offSel).getId();
             }
 
             List<Complaint> filtered = complaintService.filterComplaints(all, searchField.getText(), status, catId, officerId);

@@ -26,27 +26,30 @@ import util.UITheme;
 public class AdminCategoriesPanel extends JPanel {
     private final CategoryService categoryService;
     private final Runnable onDataChanged;
-    private final Runnable themeListener = this::refreshTheme;
+
+    private final RoundedPanel toolbar;
+    private final RoundedPanel card;
 
     private final DefaultTableModel tableModel;
     private final ModernTable table;
     private final List<Category> categoryList = new ArrayList<Category>();
-
-    private final JLabel titleLabel;
 
     public AdminCategoriesPanel(CategoryService categoryService, Runnable onDataChanged) {
         this.categoryService = categoryService;
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout(0, 16));
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
-        RoundedPanel toolbar = new RoundedPanel(new BorderLayout(), 12);
+        toolbar = new RoundedPanel(new BorderLayout(), 12);
+        toolbar.setBackground(UITheme.cardBg());
         toolbar.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
 
-        titleLabel = new JLabel("Complaint Categories");
-        titleLabel.setFont(UITheme.FONT_SUBTITLE);
-        toolbar.add(titleLabel, BorderLayout.WEST);
+        JLabel title = new JLabel("Complaint Categories");
+        title.setFont(UITheme.FONT_SECTION_TITLE);
+        title.setForeground(UITheme.textPrimary());
+        toolbar.add(title, BorderLayout.WEST);
 
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         btns.setOpaque(false);
@@ -66,7 +69,8 @@ public class AdminCategoriesPanel extends JPanel {
         toolbar.add(btns, BorderLayout.EAST);
         add(toolbar, BorderLayout.NORTH);
 
-        RoundedPanel card = new RoundedPanel(new BorderLayout(), 12);
+        card = new RoundedPanel(new BorderLayout(), 12);
+        card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
 
         String[] cols = {"Category ID", "Category Name", "Description", "Status", "Created"};
@@ -78,18 +82,6 @@ public class AdminCategoriesPanel extends JPanel {
 
         card.add(ModernTable.wrapInScrollPane(table), BorderLayout.CENTER);
         add(card, BorderLayout.CENTER);
-
-        refreshTheme();
-        UITheme.addThemeListener(themeListener);
-    }
-
-    public void refreshTheme() {
-        setBackground(UITheme.bg());
-        if (titleLabel != null) {
-            titleLabel.setForeground(UITheme.textPrimary());
-        }
-        revalidate();
-        repaint();
     }
 
     private Category getSelectedCategory() {
@@ -136,7 +128,7 @@ public class AdminCategoriesPanel extends JPanel {
         dlg.setResizable(false);
 
         JPanel root = new JPanel(new BorderLayout(0, 12));
-        root.setBackground(UITheme.card());
+        root.setBackground(UITheme.cardBg());
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
         JPanel form = new JPanel(new GridBagLayout());
@@ -156,7 +148,7 @@ public class AdminCategoriesPanel extends JPanel {
         int row = 0;
         gbc.gridy = row++; gbc.insets = new Insets(4, 0, 4, 0);
         JLabel nLbl = new JLabel("Category Name *");
-        nLbl.setFont(UITheme.FONT_BOLD);
+        nLbl.setFont(UITheme.FONT_LABEL);
         nLbl.setForeground(UITheme.textPrimary());
         form.add(nLbl, gbc);
 
@@ -165,7 +157,7 @@ public class AdminCategoriesPanel extends JPanel {
 
         gbc.gridy = row++; gbc.insets = new Insets(4, 0, 4, 0);
         JLabel dLbl = new JLabel("Description");
-        dLbl.setFont(UITheme.FONT_BOLD);
+        dLbl.setFont(UITheme.FONT_LABEL);
         dLbl.setForeground(UITheme.textPrimary());
         form.add(dLbl, gbc);
 
@@ -202,6 +194,10 @@ public class AdminCategoriesPanel extends JPanel {
     }
 
     public void refreshData() {
+        setBackground(UITheme.bgPrimary());
+        toolbar.setBackground(UITheme.cardBg());
+        card.setBackground(UITheme.cardBg());
+
         categoryList.clear();
         categoryList.addAll(categoryService.getAllCategories());
         tableModel.setRowCount(0);
