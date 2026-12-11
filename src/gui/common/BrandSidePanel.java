@@ -27,32 +27,45 @@ public class BrandSidePanel extends JPanel {
         int w = getWidth();
         int h = getHeight();
 
-        GradientPaint gp = new GradientPaint(0, 0, UITheme.BG_SIDEBAR, w, h, Color.decode("#0D1B2E"));
+        Color startBg = UITheme.isDark() ? UITheme.bgPrimary() : UITheme.primary();
+        Color endBg = UITheme.isDark() ? UITheme.cardBg() : UITheme.primaryHover();
+        GradientPaint gp = new GradientPaint(0, 0, startBg, w, h, endBg);
         g2.setPaint(gp);
         g2.fillRect(0, 0, w, h);
 
-        g2.setColor(new Color(22, 166, 161, 24));
+        Color glowColor = UITheme.isDark()
+                ? new Color(0, 217, 255, 22)
+                : new Color(255, 255, 255, 24);
+        g2.setColor(glowColor);
         g2.fillOval(-60, h - 220, 280, 280);
         g2.fillOval(w - 140, -60, 220, 220);
 
         int ex = 44;
         int ey = 64;
-        g2.setColor(UITheme.ACCENT);
+        Color badgeBg = UITheme.isDark() ? UITheme.primary() : Color.WHITE;
+        Color checkColor = UITheme.isDark() ? Color.WHITE : UITheme.primary();
+        g2.setColor(badgeBg);
         g2.fillRoundRect(ex, ey, 48, 48, 12, 12);
-        g2.setColor(Color.WHITE);
+        g2.setColor(checkColor);
         g2.setStroke(new BasicStroke(2.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2.drawLine(ex + 13, ey + 24, ex + 21, ey + 32);
         g2.drawLine(ex + 21, ey + 32, ex + 35, ey + 16);
 
-        g2.setColor(UITheme.TEXT_ON_DARK);
+        Color titleColor = UITheme.isDark() ? UITheme.textPrimary() : Color.WHITE;
+        Color subColor = UITheme.isDark() ? UITheme.neonHighlight() : new Color(219, 234, 254);
+        Color bodyColor = UITheme.isDark() ? UITheme.textSecondary() : new Color(226, 232, 240);
+        Color listTextColor = UITheme.isDark() ? UITheme.textPrimary() : Color.WHITE;
+        Color dotColor = UITheme.isDark() ? UITheme.neonHighlight() : Color.WHITE;
+
+        g2.setColor(titleColor);
         g2.setFont(new Font(UITheme.FONT_BRAND.getFamily(), Font.BOLD, 30));
         g2.drawString("CivicSphere", ex, ey + 96);
 
-        g2.setColor(UITheme.ACCENT);
+        g2.setColor(subColor);
         g2.setFont(UITheme.FONT_BODY_BOLD);
         g2.drawString("Smart Community Reporting System", ex, ey + 122);
 
-        g2.setColor(UITheme.TEXT_MUTED_DARK);
+        g2.setColor(bodyColor);
         g2.setFont(UITheme.FONT_BODY);
         drawWrappedLine(g2, "Report local infrastructure problems, coordinate field officers, and monitor every resolution step transparently.", ex, ey + 164, w - 88, 22);
 
@@ -64,15 +77,15 @@ public class BrandSidePanel extends JPanel {
         };
         int fy = ey + 260;
         for (String item : highlights) {
-            g2.setColor(UITheme.ACCENT);
+            g2.setColor(dotColor);
             g2.fillOval(ex, fy - 9, 8, 8);
-            g2.setColor(UITheme.TEXT_ON_DARK);
+            g2.setColor(listTextColor);
             g2.setFont(UITheme.FONT_BODY);
             g2.drawString(item, ex + 18, fy);
             fy += 34;
         }
-        
-        g2.setColor(UITheme.TEXT_MUTED_DARK);
+
+        g2.setColor(bodyColor);
         g2.setFont(UITheme.FONT_SMALL);
         g2.drawString("CivicSphere Desktop Platform  -  v1.0", ex, h - 32);
         g2.dispose();

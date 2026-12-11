@@ -65,14 +65,14 @@ public class ComplaintDetailsPanel extends JPanel {
         this.onEditComplaint = onEditComplaint;
 
         setLayout(new BorderLayout(0, 16));
-        setBackground(UITheme.BG_PRIMARY);
+        setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         bodyContainer.setLayout(new BoxLayout(bodyContainer, BoxLayout.Y_AXIS));
-        bodyContainer.setBackground(UITheme.BG_PRIMARY);
+        bodyContainer.setBackground(UITheme.bgPrimary());
 
         scrollPane = new SmoothScrollPane(bodyContainer);
-        scrollPane.getViewport().setBackground(UITheme.BG_PRIMARY);
+        scrollPane.getViewport().setBackground(UITheme.bgPrimary());
         add(scrollPane, BorderLayout.CENTER);
     }
 
@@ -88,6 +88,9 @@ public class ComplaintDetailsPanel extends JPanel {
     }
 
     private void renderComplaint() {
+        setBackground(UITheme.bgPrimary());
+        bodyContainer.setBackground(UITheme.bgPrimary());
+        scrollPane.getViewport().setBackground(UITheme.bgPrimary());
         bodyContainer.removeAll();
         if (currentComplaint == null) {
             bodyContainer.revalidate();
@@ -107,13 +110,12 @@ public class ComplaintDetailsPanel extends JPanel {
         backBtn.addActionListener(e -> onBack.run());
         JLabel idLbl = new JLabel("Complaint " + currentComplaint.getId());
         idLbl.setFont(UITheme.FONT_PAGE_TITLE);
-        idLbl.setForeground(UITheme.TEXT_PRIMARY);
+        idLbl.setForeground(UITheme.textPrimary());
         leftTop.add(backBtn);
         leftTop.add(idLbl);
         leftTop.add(new StatusBadge(currentComplaint.getStatus()));
         topRow.add(leftTop, BorderLayout.WEST);
 
-       
         if (currentUser != null && currentUser.getRole() == Role.CITIZEN
                 && currentComplaint.getCitizenId().equals(currentUser.getId())
                 && onEditComplaint != null) {
@@ -132,8 +134,8 @@ public class ComplaintDetailsPanel extends JPanel {
         bodyContainer.add(topRow);
         bodyContainer.add(Box.createVerticalStrut(16));
 
-        
         RoundedPanel metaCard = new RoundedPanel(new GridLayout(2, 3, 18, 14), 12);
+        metaCard.setBackground(UITheme.cardBg());
         metaCard.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
         metaCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 134));
 
@@ -151,19 +153,20 @@ public class ComplaintDetailsPanel extends JPanel {
         bodyContainer.add(metaCard);
         bodyContainer.add(Box.createVerticalStrut(16));
 
-        
         RoundedPanel descCard = new RoundedPanel(new BorderLayout(0, 8), 12);
+        descCard.setBackground(UITheme.cardBg());
         descCard.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
         descCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 190));
 
         JLabel descTitle = new JLabel("Problem Description");
         descTitle.setFont(UITheme.FONT_SECTION_TITLE);
-        descTitle.setForeground(UITheme.TEXT_PRIMARY);
+        descTitle.setForeground(UITheme.textPrimary());
         descCard.add(descTitle, BorderLayout.NORTH);
 
         JTextArea descArea = new JTextArea(currentComplaint.getDescription());
         descArea.setFont(UITheme.FONT_BODY);
-        descArea.setForeground(UITheme.TEXT_PRIMARY);
+        descArea.setForeground(UITheme.textPrimary());
+        descArea.setCaretColor(UITheme.textPrimary());
         descArea.setLineWrap(true);
         descArea.setWrapStyleWord(true);
         descArea.setEditable(false);
@@ -173,29 +176,28 @@ public class ComplaintDetailsPanel extends JPanel {
         bodyContainer.add(descCard);
         bodyContainer.add(Box.createVerticalStrut(16));
 
-      
         List<String> attachments = currentComplaint.getAttachmentPaths();
         if (!attachments.isEmpty()) {
             bodyContainer.add(buildAttachmentsCard(attachments));
             bodyContainer.add(Box.createVerticalStrut(16));
         }
 
-     
         if (currentComplaint.getStatus() == ComplaintStatus.RESOLVED && currentComplaint.getResolutionNotes() != null) {
             RoundedPanel resCard = new RoundedPanel(new BorderLayout(0, 8), 12);
-            resCard.setBackground(UITheme.SUCCESS_BG);
-            resCard.setBorderColor(UITheme.SUCCESS);
+            resCard.setBackground(UITheme.successBg());
+            resCard.setBorderColor(UITheme.success());
             resCard.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
             resCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
 
             JLabel resTitle = new JLabel("Official Resolution Notes");
             resTitle.setFont(UITheme.FONT_SECTION_TITLE);
-            resTitle.setForeground(UITheme.SUCCESS);
+            resTitle.setForeground(UITheme.success());
             resCard.add(resTitle, BorderLayout.NORTH);
 
             JTextArea resText = new JTextArea(currentComplaint.getResolutionNotes());
             resText.setFont(UITheme.FONT_BODY);
-            resText.setForeground(UITheme.TEXT_PRIMARY);
+            resText.setForeground(UITheme.textPrimary());
+            resText.setCaretColor(UITheme.textPrimary());
             resText.setLineWrap(true);
             resText.setWrapStyleWord(true);
             resText.setEditable(false);
@@ -205,7 +207,7 @@ public class ComplaintDetailsPanel extends JPanel {
             bodyContainer.add(resCard);
             bodyContainer.add(Box.createVerticalStrut(16));
         }
-       
+
         if (currentUser != null && currentUser.getRole() == Role.OFFICER) {
             bodyContainer.add(buildOfficerActionCard());
             bodyContainer.add(Box.createVerticalStrut(16));
@@ -213,8 +215,6 @@ public class ComplaintDetailsPanel extends JPanel {
             bodyContainer.add(buildAdminActionCard());
             bodyContainer.add(Box.createVerticalStrut(16));
         }
-
-        
 
         bodyContainer.add(buildTimelineCard());
         bodyContainer.add(Box.createVerticalStrut(20));
@@ -226,12 +226,13 @@ public class ComplaintDetailsPanel extends JPanel {
 
     private RoundedPanel buildAttachmentsCard(List<String> attachments) {
         RoundedPanel card = new RoundedPanel(new BorderLayout(0, 12), 12);
+        card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 240));
 
         JLabel title = new JLabel("Attached Evidence (" + attachments.size() + ")");
         title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
+        title.setForeground(UITheme.textPrimary());
         card.add(title, BorderLayout.NORTH);
 
         JPanel grid = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 6));
@@ -240,7 +241,7 @@ public class ComplaintDetailsPanel extends JPanel {
         for (final String path : attachments) {
             final File file = new File(path);
             RoundedPanel itemCard = new RoundedPanel(new BorderLayout(0, 6), 10);
-            itemCard.setBackground(UITheme.BG_PRIMARY);
+            itemCard.setBackground(UITheme.bgPrimary());
             itemCard.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
             itemCard.setPreferredSize(new Dimension(210, 155));
 
@@ -258,13 +259,13 @@ public class ComplaintDetailsPanel extends JPanel {
             } else {
                 preview.setText(isImg ? "[IMAGE]" : "[VIDEO FILE]");
                 preview.setFont(UITheme.FONT_BODY_BOLD);
-                preview.setForeground(UITheme.ACCENT);
+                preview.setForeground(UITheme.neonHighlight());
             }
             itemCard.add(preview, BorderLayout.NORTH);
 
             JLabel nameLbl = new JLabel(file.getName(), SwingConstants.CENTER);
             nameLbl.setFont(UITheme.FONT_SMALL);
-            nameLbl.setForeground(UITheme.TEXT_PRIMARY);
+            nameLbl.setForeground(UITheme.textPrimary());
             itemCard.add(nameLbl, BorderLayout.CENTER);
 
             ModernButton openBtn = new ModernButton(isImg ? "Preview" : "Open Video", ModernButton.Variant.SECONDARY);
@@ -303,7 +304,9 @@ public class ComplaintDetailsPanel extends JPanel {
                 raw = new ImageIcon(scaled);
             }
             JLabel imgLabel = new JLabel(raw, SwingConstants.CENTER);
-            previewDlg.setContentPane(new JScrollPane(imgLabel));
+            JScrollPane imgScroll = new JScrollPane(imgLabel);
+            imgScroll.getViewport().setBackground(UITheme.bgPrimary());
+            previewDlg.setContentPane(imgScroll);
             previewDlg.setVisible(true);
             return;
         }
@@ -325,10 +328,10 @@ public class ComplaintDetailsPanel extends JPanel {
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
         JLabel l = new JLabel(label);
         l.setFont(UITheme.FONT_SMALL);
-        l.setForeground(UITheme.TEXT_SECONDARY);
+        l.setForeground(UITheme.textSecondary());
         JLabel v = new JLabel(value);
         v.setFont(UITheme.FONT_BODY_BOLD);
-        v.setForeground(UITheme.TEXT_PRIMARY);
+        v.setForeground(UITheme.textPrimary());
         p.add(l);
         p.add(Box.createVerticalStrut(3));
         p.add(v);
@@ -337,6 +340,7 @@ public class ComplaintDetailsPanel extends JPanel {
 
     private RoundedPanel buildAdminActionCard() {
         RoundedPanel card = new RoundedPanel(new BorderLayout(12, 0), 12);
+        card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(16, 22, 16, 22));
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 84));
 
@@ -345,12 +349,12 @@ public class ComplaintDetailsPanel extends JPanel {
         left.setLayout(new BoxLayout(left, BoxLayout.Y_AXIS));
         JLabel t = new JLabel("Administrator Actions");
         t.setFont(UITheme.FONT_SECTION_TITLE);
-        t.setForeground(UITheme.TEXT_PRIMARY);
+        t.setForeground(UITheme.textPrimary());
         JLabel s = new JLabel(currentComplaint.getStatus() == ComplaintStatus.RESOLVED
                 ? "This complaint is resolved and can no longer be reassigned."
                 : "Assign or reassign an active field officer to handle this complaint.");
         s.setFont(UITheme.FONT_SMALL);
-        s.setForeground(UITheme.TEXT_SECONDARY);
+        s.setForeground(UITheme.textSecondary());
         left.add(t);
         left.add(Box.createVerticalStrut(2));
         left.add(s);
@@ -376,18 +380,19 @@ public class ComplaintDetailsPanel extends JPanel {
 
     private RoundedPanel buildOfficerActionCard() {
         RoundedPanel card = new RoundedPanel(new BorderLayout(0, 12), 12);
+        card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 290));
 
         JLabel title = new JLabel("Officer Processing & Status Update");
         title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
+        title.setForeground(UITheme.textPrimary());
         card.add(title, BorderLayout.NORTH);
 
         if (currentComplaint.getStatus() == ComplaintStatus.RESOLVED) {
             JLabel done = new JLabel("This complaint has been marked as Resolved. No further status updates are permitted.");
             done.setFont(UITheme.FONT_BODY);
-            done.setForeground(UITheme.SUCCESS);
+            done.setForeground(UITheme.success());
             card.add(done, BorderLayout.CENTER);
             return card;
         }
@@ -399,16 +404,19 @@ public class ComplaintDetailsPanel extends JPanel {
                 ? "Initial Work Progress Note (required to start work)"
                 : "Progress Update or Final Resolution Notes (required)");
         noteLbl.setFont(UITheme.FONT_LABEL);
-        noteLbl.setForeground(UITheme.TEXT_PRIMARY);
+        noteLbl.setForeground(UITheme.textPrimary());
         form.add(noteLbl, BorderLayout.NORTH);
 
         JTextArea noteArea = new JTextArea(4, 40);
         noteArea.setFont(UITheme.FONT_BODY);
+        noteArea.setBackground(UITheme.bgPrimary());
+        noteArea.setForeground(UITheme.textPrimary());
+        noteArea.setCaretColor(UITheme.textPrimary());
         noteArea.setLineWrap(true);
         noteArea.setWrapStyleWord(true);
         noteArea.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         JScrollPane sp = new JScrollPane(noteArea);
-        sp.setBorder(BorderFactory.createLineBorder(UITheme.BORDER, 1, true));
+        sp.setBorder(BorderFactory.createLineBorder(UITheme.border(), 1, true));
         form.add(sp, BorderLayout.CENTER);
 
         card.add(form, BorderLayout.CENTER);
@@ -478,11 +486,12 @@ public class ComplaintDetailsPanel extends JPanel {
 
     private RoundedPanel buildTimelineCard() {
         RoundedPanel card = new RoundedPanel(new BorderLayout(0, 14), 12);
+        card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(18, 22, 22, 22));
 
         JLabel title = new JLabel("Status Timeline & Activity History");
         title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
+        title.setForeground(UITheme.textPrimary());
         card.add(title, BorderLayout.NORTH);
 
         JPanel timelineList = new JPanel();
@@ -507,14 +516,14 @@ public class ComplaintDetailsPanel extends JPanel {
 
         ComplaintStatus st = currentComplaint.getStatus();
         if (st == ComplaintStatus.PENDING) {
-            timelineList.add(new TimelineRow("Complaint Assigned", "Awaiting administrator assignment", "", false, true, UITheme.BORDER));
-            timelineList.add(new TimelineRow("Work In Progress", "Not started yet", "", false, true, UITheme.BORDER));
-            timelineList.add(new TimelineRow("Complaint Resolved", "Pending completion", "", false, false, UITheme.BORDER));
+            timelineList.add(new TimelineRow("Complaint Assigned", "Awaiting administrator assignment", "", false, true, UITheme.border()));
+            timelineList.add(new TimelineRow("Work In Progress", "Not started yet", "", false, true, UITheme.border()));
+            timelineList.add(new TimelineRow("Complaint Resolved", "Pending completion", "", false, false, UITheme.border()));
         } else if (st == ComplaintStatus.ASSIGNED) {
-            timelineList.add(new TimelineRow("Work In Progress", "Awaiting officer to begin field work", "", false, true, UITheme.BORDER));
-            timelineList.add(new TimelineRow("Complaint Resolved", "Pending completion", "", false, false, UITheme.BORDER));
+            timelineList.add(new TimelineRow("Work In Progress", "Awaiting officer to begin field work", "", false, true, UITheme.border()));
+            timelineList.add(new TimelineRow("Complaint Resolved", "Pending completion", "", false, false, UITheme.border()));
         } else if (st == ComplaintStatus.IN_PROGRESS) {
-            timelineList.add(new TimelineRow("Complaint Resolved", "Pending officer resolution", "", false, false, UITheme.BORDER));
+            timelineList.add(new TimelineRow("Complaint Resolved", "Pending officer resolution", "", false, false, UITheme.border()));
         }
 
         card.add(timelineList, BorderLayout.CENTER);
@@ -540,11 +549,11 @@ public class ComplaintDetailsPanel extends JPanel {
 
             JLabel titleLbl = new JLabel(stageTitle);
             titleLbl.setFont(UITheme.FONT_BODY_BOLD);
-            titleLbl.setForeground(completed ? UITheme.TEXT_PRIMARY : UITheme.TEXT_SECONDARY);
+            titleLbl.setForeground(completed ? UITheme.textPrimary() : UITheme.textSecondary());
 
             JLabel metaLbl = new JLabel(meta);
             metaLbl.setFont(UITheme.FONT_SMALL);
-            metaLbl.setForeground(UITheme.TEXT_SECONDARY);
+            metaLbl.setForeground(UITheme.textSecondary());
 
             textPanel.add(titleLbl);
             textPanel.add(Box.createVerticalStrut(2));
@@ -553,7 +562,7 @@ public class ComplaintDetailsPanel extends JPanel {
             if (note != null && !note.isEmpty()) {
                 JLabel noteLbl = new JLabel("<html><body style='width: 580px'>" + note + "</body></html>");
                 noteLbl.setFont(UITheme.FONT_BODY);
-                noteLbl.setForeground(UITheme.TEXT_PRIMARY);
+                noteLbl.setForeground(UITheme.textPrimary());
                 textPanel.add(Box.createVerticalStrut(4));
                 textPanel.add(noteLbl);
             }
@@ -570,7 +579,7 @@ public class ComplaintDetailsPanel extends JPanel {
             int cx = 12;
             int cy = 12;
             if (drawLineDown) {
-                g2.setColor(completed ? UITheme.BORDER : Color.decode("#E2E8F0"));
+                g2.setColor(completed ? UITheme.border() : UITheme.rowSelect());
                 g2.drawLine(cx, cy + 7, cx, getHeight());
             }
 
@@ -578,9 +587,9 @@ public class ComplaintDetailsPanel extends JPanel {
                 g2.setColor(nodeColor);
                 g2.fillOval(cx - 6, cy - 6, 12, 12);
             } else {
-                g2.setColor(Color.WHITE);
+                g2.setColor(UITheme.cardBg());
                 g2.fillOval(cx - 6, cy - 6, 12, 12);
-                g2.setColor(Color.decode("#CBD5E1"));
+                g2.setColor(UITheme.border());
                 g2.drawOval(cx - 6, cy - 6, 12, 12);
             }
             g2.dispose();

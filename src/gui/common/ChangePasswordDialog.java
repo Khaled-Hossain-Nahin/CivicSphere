@@ -42,19 +42,19 @@ public class ChangePasswordDialog extends JDialog {
 
     private void buildUI() {
         JPanel root = new JPanel(new BorderLayout(0, 12));
-        root.setBackground(UITheme.CARD_BG);
+        root.setBackground(UITheme.cardBg());
         root.setBorder(BorderFactory.createEmptyBorder(22, 26, 22, 26));
 
         JPanel header = new JPanel(new BorderLayout(0, 4));
         header.setOpaque(false);
         JLabel title = new JLabel(forced ? "Update Default Administrator Password" : "Change Your Password");
         title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
+        title.setForeground(UITheme.textPrimary());
         JLabel sub = new JLabel("<html><body style='width:390px'>" + (forced
                 ? "For security, you must change the default initial password before continuing."
                 : "Choose a strong password with at least 6 characters.") + "</body></html>");
         sub.setFont(UITheme.FONT_SMALL);
-        sub.setForeground(UITheme.TEXT_SECONDARY);
+        sub.setForeground(UITheme.textSecondary());
         header.add(title, BorderLayout.NORTH);
         header.add(sub, BorderLayout.SOUTH);
         root.add(header, BorderLayout.NORTH);
@@ -91,7 +91,7 @@ public class ChangePasswordDialog extends JDialog {
         JCheckBox showPass = new JCheckBox("Show passwords");
         showPass.setOpaque(false);
         showPass.setFont(UITheme.FONT_SMALL);
-        showPass.setForeground(UITheme.TEXT_SECONDARY);
+        showPass.setForeground(UITheme.textSecondary());
         showPass.addActionListener(e -> {
             boolean vis = showPass.isSelected();
             currentField.setPasswordVisible(vis);
@@ -103,7 +103,7 @@ public class ChangePasswordDialog extends JDialog {
         form.add(showPass, gbc);
 
         errorLabel.setFont(UITheme.FONT_SMALL);
-        errorLabel.setForeground(UITheme.ERROR);
+        errorLabel.setForeground(UITheme.error());
         gbc.gridy = row;
         gbc.insets = new Insets(2, 0, 4, 0);
         form.add(errorLabel, gbc);
@@ -128,7 +128,7 @@ public class ChangePasswordDialog extends JDialog {
     private JLabel makeLabel(String text) {
         JLabel l = new JLabel(text);
         l.setFont(UITheme.FONT_LABEL);
-        l.setForeground(UITheme.TEXT_PRIMARY);
+        l.setForeground(UITheme.textPrimary());
         return l;
     }
 

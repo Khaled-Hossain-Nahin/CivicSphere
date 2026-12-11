@@ -44,14 +44,14 @@ public class AssignOfficerDialog extends JDialog {
 
     private void buildUI() {
         JPanel root = new JPanel(new BorderLayout(0, 14));
-        root.setBackground(UITheme.CARD_BG);
+        root.setBackground(UITheme.cardBg());
         root.setBorder(BorderFactory.createEmptyBorder(22, 24, 22, 24));
 
         JLabel title = new JLabel(complaint.getAssignedOfficerId() == null
                 ? "Assign Officer to Complaint " + complaint.getId()
                 : "Reassign Complaint " + complaint.getId());
         title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
+        title.setForeground(UITheme.textPrimary());
         root.add(title, BorderLayout.NORTH);
 
         JPanel form = new JPanel(new GridBagLayout());
@@ -67,14 +67,14 @@ public class AssignOfficerDialog extends JDialog {
         JLabel info = new JLabel("<html><b>Category:</b> " + categoryService.getCategoryNameById(complaint.getCategoryId())
                 + "<br/><b>Location:</b> " + complaint.getLocation() + "</html>");
         info.setFont(UITheme.FONT_BODY);
-        info.setForeground(UITheme.TEXT_SECONDARY);
+        info.setForeground(UITheme.textSecondary());
         form.add(info, gbc);
 
         gbc.gridy = row++;
         gbc.insets = new Insets(8, 0, 4, 0);
         JLabel officerLbl = new JLabel("Select Active Officer");
         officerLbl.setFont(UITheme.FONT_LABEL);
-        officerLbl.setForeground(UITheme.TEXT_PRIMARY);
+        officerLbl.setForeground(UITheme.textPrimary());
         form.add(officerLbl, gbc);
 
         ModernComboBox<Officer> officerBox = new ModernComboBox<Officer>();
@@ -94,7 +94,7 @@ public class AssignOfficerDialog extends JDialog {
         gbc.insets = new Insets(4, 0, 4, 0);
         JLabel noteLbl = new JLabel("Assignment Note (optional)");
         noteLbl.setFont(UITheme.FONT_LABEL);
-        noteLbl.setForeground(UITheme.TEXT_PRIMARY);
+        noteLbl.setForeground(UITheme.textPrimary());
         form.add(noteLbl, gbc);
 
         ModernTextField noteField = new ModernTextField("e.g., Inspect site within 24 hours");
