@@ -3,6 +3,7 @@ package gui.components;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Insets;
@@ -14,7 +15,6 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JList;
-import javax.swing.ListCellRenderer;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
@@ -38,7 +38,7 @@ public class ModernComboBox<E> extends JComboBox<E> {
         setFocusable(false);
         setUI(new ModernComboBoxUI());
         setRenderer(new ModernComboRenderer());
-        setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 6));
+        setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 28));
     }
 
     private Color currentBorderColor() {
@@ -50,19 +50,52 @@ public class ModernComboBox<E> extends JComboBox<E> {
     }
 
     @Override
+    public Dimension getPreferredSize() {
+        Dimension d = super.getPreferredSize();
+        return new Dimension(Math.max(d.width, 160), Math.max(d.height, 38));
+    }
+
+    @Override
+    public Dimension getMinimumSize() {
+        Dimension d = super.getMinimumSize();
+        return new Dimension(Math.max(d.width, 120), 38);
+    }
+
+    @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
         int w = getWidth();
         int h = getHeight();
+
         g2.setColor(UITheme.cardBg());
         g2.fillRoundRect(0, 0, w - 1, h - 1, 8, 8);
+
         g2.setColor(currentBorderColor());
         g2.drawRoundRect(0, 0, w - 1, h - 1, 8, 8);
 
+        // Draw selected value directly so text is always crisp in Light and Dark mode
+        Object selected = getSelectedItem();
+        if (selected != null) {
+            g2.setFont(getFont());
+            g2.setColor(UITheme.textPrimary());
+            FontMetrics fm = g2.getFontMetrics();
+            String text = selected.toString();
+            int maxTextWidth = Math.max(20, w - 42);
+            if (fm.stringWidth(text) > maxTextWidth) {
+                while (text.length() > 1 && fm.stringWidth(text + "...") > maxTextWidth) {
+                    text = text.substring(0, text.length() - 1);
+                }
+                text = text + "...";
+            }
+            int textY = (h + fm.getAscent() - fm.getDescent()) / 2;
+            g2.drawString(text, 12, textY);
+        }
+
         g2.dispose();
-        super.paintComponent(g);
+        paintChildren(g);
     }
 
     private class ModernComboRenderer extends DefaultListCellRenderer {
@@ -72,14 +105,12 @@ public class ModernComboBox<E> extends JComboBox<E> {
             super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
             setFont(UITheme.FONT_BODY);
             setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
-
-            if (index == -1) {
-                setOpaque(false);
-                setBackground(UITheme.cardBg());
+            setOpaque(true);
+            if (isSelected) {
+                setBackground(currentSelectColor());
                 setForeground(UITheme.textPrimary());
             } else {
-                setOpaque(true);
-                setBackground(isSelected ? currentSelectColor() : UITheme.cardBg());
+                setBackground(UITheme.cardBg());
                 setForeground(UITheme.textPrimary());
             }
             return this;
@@ -116,20 +147,12 @@ public class ModernComboBox<E> extends JComboBox<E> {
 
         @Override
         public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean hasFocus) {
-            g.setColor(UITheme.cardBg());
-            g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+            // Handled cleanly in ModernComboBox.paintComponent
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public void paintCurrentValue(Graphics g, Rectangle bounds, boolean hasFocus) {
-            ListCellRenderer<Object> renderer = (ListCellRenderer<Object>) comboBox.getRenderer();
-            Component c = renderer.getListCellRendererComponent(
-                    listBox, comboBox.getSelectedItem(), -1, false, false);
-            c.setFont(comboBox.getFont());
-            c.setForeground(UITheme.textPrimary());
-            c.setBackground(UITheme.cardBg());
-            currentValuePane.paintComponent(g, c, comboBox, bounds.x, bounds.y, bounds.width, bounds.height, false);
+            // Handled cleanly in ModernComboBox.paintComponent
         }
 
         @Override
