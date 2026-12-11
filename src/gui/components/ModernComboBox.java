@@ -1,6 +1,5 @@
 package gui.components;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import javax.swing.BorderFactory;
 import javax.swing.JComboBox;
@@ -19,9 +18,9 @@ public class ModernComboBox<T> extends JComboBox<T> {
 
     private void style() {
         setFont(UITheme.FONT_BODY);
-        setBackground(Color.WHITE);
-        setForeground(UITheme.TEXT_PRIMARY);
-        setBorder(BorderFactory.createLineBorder(UITheme.BORDER, 1, true));
+        setBackground(UITheme.cardBg());
+        setForeground(UITheme.textPrimary());
+        setBorder(BorderFactory.createLineBorder(UITheme.border(), 1, true));
     }
 
     @Override
