@@ -48,11 +48,14 @@ public class SubmitComplaintPanel extends JPanel {
     private final ModernComboBox<Category> categoryCombo = new ModernComboBox<Category>();
     private final ModernTextField locationField = new ModernTextField("e.g., Main Road near Block C Intersection");
     private final JTextArea descArea = new JTextArea(5, 40);
+    private final JScrollPane descScroll;
     private final JLabel charCountLabel = new JLabel("0 / " + Validator.MAX_DESCRIPTION_LENGTH);
     private final JPanel attachmentsListPanel = new JPanel();
     private final List<File> selectedFiles = new ArrayList<File>();
     private final JLabel errorLabel = new JLabel(" ");
     private final ModernButton submitBtn = new ModernButton("Submit Complaint", ModernButton.Variant.PRIMARY);
+    private final List<JLabel> formLabels = new ArrayList<JLabel>();
+    private final SmoothScrollPane formScroll;
 
     public SubmitComplaintPanel(ComplaintService complaintService, CategoryService categoryService,
                                 Runnable onSubmitted, Runnable onCancel) {
@@ -64,10 +67,7 @@ public class SubmitComplaintPanel extends JPanel {
         setLayout(new BorderLayout());
         setBackground(UITheme.bgPrimary());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
-        buildUI();
-    }
 
-    private void buildUI() {
         RoundedPanel card = new RoundedPanel(new BorderLayout(0, 14), 12);
         card.setBackground(UITheme.cardBg());
         card.setBorder(BorderFactory.createEmptyBorder(24, 28, 22, 28));
@@ -92,19 +92,21 @@ public class SubmitComplaintPanel extends JPanel {
 
         int row = 0;
         gbc.gridy = row++;
-        gbc.insets = new Insets(4, 0, 5, 0);
+        gbc.insets = new Insets(6, 0, 5, 0);
         form.add(makeLabel("Problem Category *"), gbc);
 
+        categoryCombo.setPreferredSize(new Dimension(300, 38));
+        categoryCombo.setMinimumSize(new Dimension(200, 38));
         gbc.gridy = row++;
-        gbc.insets = new Insets(0, 0, 14, 0);
+        gbc.insets = new Insets(0, 0, 16, 0);
         form.add(categoryCombo, gbc);
 
         gbc.gridy = row++;
-        gbc.insets = new Insets(0, 0, 5, 0);
+        gbc.insets = new Insets(4, 0, 5, 0);
         form.add(makeLabel("Problem Location *"), gbc);
 
         gbc.gridy = row++;
-        gbc.insets = new Insets(0, 0, 14, 0);
+        gbc.insets = new Insets(0, 0, 16, 0);
         form.add(locationField, gbc);
 
         JPanel descHeader = new JPanel(new BorderLayout());
@@ -115,7 +117,7 @@ public class SubmitComplaintPanel extends JPanel {
         descHeader.add(charCountLabel, BorderLayout.EAST);
 
         gbc.gridy = row++;
-        gbc.insets = new Insets(0, 0, 5, 0);
+        gbc.insets = new Insets(4, 0, 5, 0);
         form.add(descHeader, gbc);
 
         descArea.setFont(UITheme.FONT_BODY);
@@ -136,7 +138,7 @@ public class SubmitComplaintPanel extends JPanel {
             @Override public void changedUpdate(DocumentEvent e) { update(); }
         });
 
-        JScrollPane descScroll = new JScrollPane(descArea);
+        descScroll = new JScrollPane(descArea);
         descScroll.setBorder(BorderFactory.createLineBorder(UITheme.border(), 1, true));
         descScroll.setPreferredSize(new Dimension(500, 125));
 
@@ -176,7 +178,7 @@ public class SubmitComplaintPanel extends JPanel {
         gbc.insets = new Insets(0, 0, 4, 0);
         form.add(errorLabel, gbc);
 
-        SmoothScrollPane formScroll = new SmoothScrollPane(form);
+        formScroll = new SmoothScrollPane(form);
         formScroll.getViewport().setBackground(UITheme.cardBg());
         card.add(formScroll, BorderLayout.CENTER);
 
@@ -193,6 +195,27 @@ public class SubmitComplaintPanel extends JPanel {
         card.add(actions, BorderLayout.SOUTH);
 
         add(card, BorderLayout.CENTER);
+    }
+
+    public void refreshTheme() {
+        setBackground(UITheme.bgPrimary());
+        titleLabel.setForeground(UITheme.textPrimary());
+        subtitleLabel.setForeground(UITheme.textSecondary());
+        for (JLabel lbl : formLabels) {
+            lbl.setForeground(UITheme.textPrimary());
+        }
+        int len = descArea.getText().length();
+        charCountLabel.setForeground(len > Validator.MAX_DESCRIPTION_LENGTH ? UITheme.error() : UITheme.textSecondary());
+        descArea.setBackground(UITheme.bgPrimary());
+        descArea.setForeground(UITheme.textPrimary());
+        descArea.setCaretColor(UITheme.textPrimary());
+        descScroll.setBorder(BorderFactory.createLineBorder(UITheme.border(), 1, true));
+        formScroll.getViewport().setBackground(UITheme.cardBg());
+        categoryCombo.repaint();
+        locationField.repaint();
+        renderAttachmentList();
+        revalidate();
+        repaint();
     }
 
     private void chooseMediaFiles() {
@@ -231,6 +254,10 @@ public class SubmitComplaintPanel extends JPanel {
 
     private void renderAttachmentList() {
         attachmentsListPanel.setBackground(UITheme.bgPrimary());
+        attachmentsListPanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(UITheme.border(), 1, true),
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)
+        ));
         attachmentsListPanel.removeAll();
         if (selectedFiles.isEmpty()) {
             JLabel empty = new JLabel("No photos or videos attached yet.");
@@ -275,6 +302,7 @@ public class SubmitComplaintPanel extends JPanel {
         JLabel l = new JLabel(text);
         l.setFont(UITheme.FONT_LABEL);
         l.setForeground(UITheme.textPrimary());
+        formLabels.add(l);
         return l;
     }
 
@@ -329,6 +357,10 @@ public class SubmitComplaintPanel extends JPanel {
         for (Category c : active) {
             categoryCombo.addItem(c);
         }
+        if (categoryCombo.getItemCount() > 0) {
+            categoryCombo.setSelectedIndex(0);
+        }
+        categoryCombo.repaint();
         errorLabel.setText(" ");
     }
 
