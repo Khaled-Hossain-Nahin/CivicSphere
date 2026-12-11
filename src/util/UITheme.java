@@ -5,39 +5,151 @@ import java.awt.Font;
 import java.awt.GraphicsEnvironment;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import model.ComplaintStatus;
 
 public final class UITheme {
-    public static final Color BG_PRIMARY = Color.decode("#F5F7FB");
-    public static final Color BG_SIDEBAR = Color.decode("#14243A");
-    public static final Color BG_SIDEBAR_HOVER = Color.decode("#1D3352");
-    public static final Color BG_SIDEBAR_ACTIVE = Color.decode("#1B3657");
-    public static final Color ACCENT = Color.decode("#16A6A1");
-    public static final Color ACCENT_HOVER = Color.decode("#118B87");
+    public enum Mode {
+        LIGHT,
+        DARK
+    }
 
-    public static final Color TEXT_PRIMARY = Color.decode("#1E293B");
-    public static final Color TEXT_SECONDARY = Color.decode("#64748B");
-    public static final Color TEXT_ON_DARK = Color.decode("#F8FAFC");
-    public static final Color TEXT_MUTED_DARK = Color.decode("#94A3B8");
+    public static final class Palette {
+        public final Color bgPrimary;
+        public final Color bgSidebar;
+        public final Color bgSidebarHover;
+        public final Color bgSidebarActive;
+        public final Color primary;
+        public final Color primaryHover;
+        public final Color neonHighlight;
+        public final Color accent;
+        public final Color accentHover;
 
-    public static final Color CARD_BG = Color.decode("#FFFFFF");
-    public static final Color BORDER = Color.decode("#E5EAF1");
-    public static final Color ROW_ALT = Color.decode("#F8FAFC");
-    public static final Color ROW_SELECT = Color.decode("#E6F6F5");
+        public final Color textPrimary;
+        public final Color textSecondary;
+        public final Color textOnDark;
+        public final Color textMutedDark;
 
-    public static final Color SUCCESS = Color.decode("#16A36A");
-    public static final Color SUCCESS_BG = Color.decode("#DCFCE7");
-    public static final Color WARNING = Color.decode("#E9A23B");
-    public static final Color WARNING_BG = Color.decode("#FEF3C7");
-    public static final Color ERROR = Color.decode("#DC5454");
-    public static final Color ERROR_BG = Color.decode("#FEE2E2");
-    public static final Color INFO = Color.decode("#2563EB");
-    public static final Color INFO_BG = Color.decode("#DBEAFE");
-    public static final Color IN_PROGRESS_COLOR = Color.decode("#0D9488");
-    public static final Color IN_PROGRESS_BG = Color.decode("#CCFBF1");
+        public final Color cardBg;
+        public final Color border;
+        public final Color rowAlt;
+        public final Color rowSelect;
+
+        public final Color success;
+        public final Color successBg;
+        public final Color warning;
+        public final Color warningBg;
+        public final Color error;
+        public final Color errorBg;
+        public final Color info;
+        public final Color infoBg;
+        public final Color inProgressColor;
+        public final Color inProgressBg;
+
+        private Palette(
+                Color bgPrimary, Color bgSidebar, Color bgSidebarHover, Color bgSidebarActive,
+                Color primary, Color primaryHover, Color neonHighlight, Color accent, Color accentHover,
+                Color textPrimary, Color textSecondary, Color textOnDark, Color textMutedDark,
+                Color cardBg, Color border, Color rowAlt, Color rowSelect,
+                Color success, Color successBg, Color warning, Color warningBg,
+                Color error, Color errorBg, Color info, Color infoBg,
+                Color inProgressColor, Color inProgressBg) {
+            this.bgPrimary = bgPrimary;
+            this.bgSidebar = bgSidebar;
+            this.bgSidebarHover = bgSidebarHover;
+            this.bgSidebarActive = bgSidebarActive;
+            this.primary = primary;
+            this.primaryHover = primaryHover;
+            this.neonHighlight = neonHighlight;
+            this.accent = accent;
+            this.accentHover = accentHover;
+            this.textPrimary = textPrimary;
+            this.textSecondary = textSecondary;
+            this.textOnDark = textOnDark;
+            this.textMutedDark = textMutedDark;
+            this.cardBg = cardBg;
+            this.border = border;
+            this.rowAlt = rowAlt;
+            this.rowSelect = rowSelect;
+            this.success = success;
+            this.successBg = successBg;
+            this.warning = warning;
+            this.warningBg = warningBg;
+            this.error = error;
+            this.errorBg = errorBg;
+            this.info = info;
+            this.infoBg = infoBg;
+            this.inProgressColor = inProgressColor;
+            this.inProgressBg = inProgressBg;
+        }
+    }
+
+    private static final Palette LIGHT_PALETTE = new Palette(
+            Color.decode("#F8FAFF"), 
+            Color.decode("#FFFFFF"), 
+            Color.decode("#EFF4FF"), 
+            Color.decode("#E0EAFF"), 
+            Color.decode("#315BFF"), 
+            Color.decode("#2347D6"),
+            Color.decode("#315BFF"), 
+            Color.decode("#315BFF"), 
+            Color.decode("#2347D6"), 
+            Color.decode("#0F172A"), 
+            Color.decode("#475569"),
+            Color.decode("#0F172A"), 
+            Color.decode("#64748B"), 
+            Color.decode("#FFFFFF"),
+            Color.decode("#DCE4F2"), 
+            Color.decode("#F3F6FC"),
+            Color.decode("#E3ECFF"), 
+            Color.decode("#16A36A"),
+            Color.decode("#DCFCE7"), 
+            Color.decode("#D97706"),
+            Color.decode("#FEF3C7"), 
+            Color.decode("#DC2626"), 
+            Color.decode("#FEE2E2"), 
+            Color.decode("#315BFF"), 
+            Color.decode("#DBEAFE"), 
+            Color.decode("#0284C7"), 
+            Color.decode("#E0F2FE")  
+    );
+
+    private static final Palette DARK_PALETTE = new Palette(
+            Color.decode("#050B16"), 
+            Color.decode("#081120"), 
+            Color.decode("#101F38"), 
+            Color.decode("#152847"), 
+            Color.decode("#315BFF"), 
+            Color.decode("#4A6FFF"), 
+            Color.decode("#00D9FF"), 
+            Color.decode("#00D9FF"),
+            Color.decode("#33E3FF"), 
+            Color.decode("#F5F7FA"), 
+            Color.decode("#94A3B8"), 
+            Color.decode("#F5F7FA"), 
+            Color.decode("#7D92B0"), 
+            Color.decode("#101B2B"), 
+            Color.decode("#263A55"), 
+            Color.decode("#0C1624"), 
+            Color.decode("#162942"), 
+            Color.decode("#10B981"), 
+            Color.decode("#064E3B"), 
+            Color.decode("#F59E0B"), 
+            Color.decode("#451A03"), 
+            Color.decode("#EF4444"), 
+            Color.decode("#450A0A"),
+            Color.decode("#315BFF"), 
+            Color.decode("#172554"), 
+            Color.decode("#00D9FF"),
+            Color.decode("#083344")  
+    );
+
+    private static Mode currentMode = Mode.DARK;
+    private static final List<Runnable> themeListeners = new ArrayList<Runnable>();
 
     private static final String FONT_FAMILY = resolveFontFamily();
 
@@ -58,6 +170,77 @@ public final class UITheme {
 
     private UITheme() {
     }
+
+    public static Mode getMode() {
+        return currentMode;
+    }
+
+    public static boolean isDark() {
+        return currentMode == Mode.DARK;
+    }
+
+    public static Palette getPalette() {
+        return currentMode == Mode.DARK ? DARK_PALETTE : LIGHT_PALETTE;
+    }
+
+    public static void setMode(Mode mode) {
+        if (mode == null || mode == currentMode) {
+            return;
+        }
+        currentMode = mode;
+        notifyListeners();
+    }
+
+    public static void toggleMode() {
+        setMode(currentMode == Mode.DARK ? Mode.LIGHT : Mode.DARK);
+    }
+
+    public static void addThemeListener(Runnable listener) {
+        if (listener != null && !themeListeners.contains(listener)) {
+            themeListeners.add(listener);
+        }
+    }
+
+    public static void removeThemeListener(Runnable listener) {
+        themeListeners.remove(listener);
+    }
+
+    private static void notifyListeners() {
+        for (Runnable listener : new ArrayList<Runnable>(themeListeners)) {
+            listener.run();
+        }
+    }
+
+    public static Color bgPrimary() { return getPalette().bgPrimary; }
+    public static Color bgSidebar() { return getPalette().bgSidebar; }
+    public static Color bgSidebarHover() { return getPalette().bgSidebarHover; }
+    public static Color bgSidebarActive() { return getPalette().bgSidebarActive; }
+    public static Color primary() { return getPalette().primary; }
+    public static Color primaryHover() { return getPalette().primaryHover; }
+    public static Color neonHighlight() { return getPalette().neonHighlight; }
+    public static Color accent() { return getPalette().accent; }
+    public static Color accentHover() { return getPalette().accentHover; }
+
+    public static Color textPrimary() { return getPalette().textPrimary; }
+    public static Color textSecondary() { return getPalette().textSecondary; }
+    public static Color textOnDark() { return getPalette().textOnDark; }
+    public static Color textMutedDark() { return getPalette().textMutedDark; }
+
+    public static Color cardBg() { return getPalette().cardBg; }
+    public static Color border() { return getPalette().border; }
+    public static Color rowAlt() { return getPalette().rowAlt; }
+    public static Color rowSelect() { return getPalette().rowSelect; }
+
+    public static Color success() { return getPalette().success; }
+    public static Color successBg() { return getPalette().successBg; }
+    public static Color warning() { return getPalette().warning; }
+    public static Color warningBg() { return getPalette().warningBg; }
+    public static Color error() { return getPalette().error; }
+    public static Color errorBg() { return getPalette().errorBg; }
+    public static Color info() { return getPalette().info; }
+    public static Color infoBg() { return getPalette().infoBg; }
+    public static Color inProgressColor() { return getPalette().inProgressColor; }
+    public static Color inProgressBg() { return getPalette().inProgressBg; }
 
     private static String resolveFontFamily() {
         try {
@@ -84,37 +267,37 @@ public final class UITheme {
 
     public static Color statusForeground(ComplaintStatus status) {
         if (status == null) {
-            return TEXT_SECONDARY;
+            return textSecondary();
         }
         switch (status) {
             case PENDING:
-                return Color.decode("#B45309");
+                return warning();
             case ASSIGNED:
-                return INFO;
+                return info();
             case IN_PROGRESS:
-                return IN_PROGRESS_COLOR;
+                return inProgressColor();
             case RESOLVED:
-                return SUCCESS;
+                return success();
             default:
-                return TEXT_SECONDARY;
+                return textSecondary();
         }
     }
 
     public static Color statusBackground(ComplaintStatus status) {
         if (status == null) {
-            return BG_PRIMARY;
+            return bgPrimary();
         }
         switch (status) {
             case PENDING:
-                return WARNING_BG;
+                return warningBg();
             case ASSIGNED:
-                return INFO_BG;
+                return infoBg();
             case IN_PROGRESS:
-                return IN_PROGRESS_BG;
+                return inProgressBg();
             case RESOLVED:
-                return SUCCESS_BG;
+                return successBg();
             default:
-                return BG_PRIMARY;
+                return bgPrimary();
         }
     }
 }
