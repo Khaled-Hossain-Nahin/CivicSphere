@@ -30,6 +30,7 @@ import util.UITheme;
 public class AdminUsersPanel extends JPanel {
     private final UserService userService;
     private final Runnable onDataChanged;
+    private final Runnable themeListener = this::refreshTheme;
 
     private final DefaultTableModel citizenModel;
     private final DefaultTableModel officerModel;
@@ -38,22 +39,21 @@ public class AdminUsersPanel extends JPanel {
     private final List<User> citizenList = new ArrayList<User>();
     private final List<User> officerList = new ArrayList<User>();
     private final JTabbedPane tabs = new JTabbedPane();
+    private final JLabel titleLabel;
 
     public AdminUsersPanel(UserService userService, Runnable onDataChanged) {
         this.userService = userService;
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout(0, 16));
-        setBackground(UITheme.BG_PRIMARY);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         RoundedPanel toolbar = new RoundedPanel(new BorderLayout(), 12);
         toolbar.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
 
-        JLabel title = new JLabel("Manage Citizens & Field Officers");
-        title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
-        toolbar.add(title, BorderLayout.WEST);
+        titleLabel = new JLabel("Manage Citizens & Field Officers");
+        titleLabel.setFont(UITheme.FONT_SUBTITLE);
+        toolbar.add(titleLabel, BorderLayout.WEST);
 
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         btns.setOpaque(false);
@@ -87,7 +87,7 @@ public class AdminUsersPanel extends JPanel {
         officerTable = new ModernTable(officerModel);
         officerTable.setActiveBadgeColumn(4);
 
-        tabs.setFont(UITheme.FONT_BODY_BOLD);
+        tabs.setFont(UITheme.FONT_BOLD);
         tabs.addTab("Citizens", ModernTable.wrapInScrollPane(citizenTable));
         tabs.addTab("Officers", ModernTable.wrapInScrollPane(officerTable));
 
@@ -95,6 +95,20 @@ public class AdminUsersPanel extends JPanel {
         card.setBorder(BorderFactory.createEmptyBorder(12, 14, 14, 14));
         card.add(tabs, BorderLayout.CENTER);
         add(card, BorderLayout.CENTER);
+
+        refreshTheme();
+        UITheme.addThemeListener(themeListener);
+    }
+
+    public void refreshTheme() {
+        setBackground(UITheme.bg());
+        if (titleLabel != null) {
+            titleLabel.setForeground(UITheme.textPrimary());
+        }
+        tabs.setBackground(UITheme.card());
+        tabs.setForeground(UITheme.textPrimary());
+        revalidate();
+        repaint();
     }
 
     private User getSelectedUser() {
@@ -141,7 +155,7 @@ public class AdminUsersPanel extends JPanel {
         dlg.setResizable(false);
 
         JPanel root = new JPanel(new BorderLayout(0, 12));
-        root.setBackground(UITheme.CARD_BG);
+        root.setBackground(UITheme.card());
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
         JPanel form = new JPanel(new GridBagLayout());
@@ -210,12 +224,12 @@ public class AdminUsersPanel extends JPanel {
         dlg.setResizable(false);
 
         JPanel root = new JPanel(new BorderLayout(0, 12));
-        root.setBackground(UITheme.CARD_BG);
+        root.setBackground(UITheme.card());
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
         JLabel title = new JLabel("New Field Officer Account");
-        title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.TEXT_PRIMARY);
+        title.setFont(UITheme.FONT_SUBTITLE);
+        title.setForeground(UITheme.textPrimary());
         root.add(title, BorderLayout.NORTH);
 
         JPanel form = new JPanel(new GridBagLayout());
@@ -269,8 +283,8 @@ public class AdminUsersPanel extends JPanel {
 
     private JLabel makeLabel(String text) {
         JLabel l = new JLabel(text);
-        l.setFont(UITheme.FONT_LABEL);
-        l.setForeground(UITheme.TEXT_PRIMARY);
+        l.setFont(UITheme.FONT_BOLD);
+        l.setForeground(UITheme.textPrimary());
         return l;
     }
 
