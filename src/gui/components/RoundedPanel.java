@@ -10,7 +10,7 @@ import util.UITheme;
 
 public class RoundedPanel extends JPanel {
     private int cornerRadius = 12;
-    private Color borderColor = UITheme.BORDER;
+    private Color borderColor = null;
     private boolean drawBorder = true;
 
     public RoundedPanel() {
@@ -31,7 +31,7 @@ public class RoundedPanel extends JPanel {
 
     private void init() {
         setOpaque(false);
-        setBackground(UITheme.CARD_BG);
+        setBackground(UITheme.cardBg());
     }
 
     public void setCornerRadius(int cornerRadius) {
@@ -56,11 +56,13 @@ public class RoundedPanel extends JPanel {
         int w = getWidth();
         int h = getHeight();
 
-        g2.setColor(getBackground());
+        Color fill = getBackground() != null ? getBackground() : UITheme.cardBg();
+        g2.setColor(fill);
         g2.fillRoundRect(0, 0, w - 1, h - 1, cornerRadius, cornerRadius);
 
-        if (drawBorder && borderColor != null) {
-            g2.setColor(borderColor);
+        if (drawBorder) {
+            Color stroke = borderColor != null ? borderColor : UITheme.border();
+            g2.setColor(stroke);
             g2.drawRoundRect(0, 0, w - 1, h - 1, cornerRadius, cornerRadius);
         }
         g2.dispose();
