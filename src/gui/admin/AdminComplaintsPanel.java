@@ -21,7 +21,6 @@ import javax.swing.table.DefaultTableModel;
 import model.Category;
 import model.Complaint;
 import model.ComplaintStatus;
-import model.Officer;
 import model.Role;
 import model.User;
 import service.CategoryService;
@@ -35,6 +34,7 @@ public class AdminComplaintsPanel extends JPanel {
     private final CategoryService categoryService;
     private final Consumer<String> onViewComplaint;
     private final Runnable onDataChanged;
+    private final Runnable themeListener = this::refreshTheme;
 
     private final ModernTextField searchField = new ModernTextField("Search by ID or location...");
     private final ModernComboBox<Object> statusFilter = new ModernComboBox<Object>();
@@ -55,7 +55,6 @@ public class AdminComplaintsPanel extends JPanel {
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout(0, 16));
-        setBackground(UITheme.BG_PRIMARY);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
         RoundedPanel filterCard = new RoundedPanel(new FlowLayout(FlowLayout.LEFT, 10, 10), 12);
@@ -113,6 +112,15 @@ public class AdminComplaintsPanel extends JPanel {
 
         tableCard.add(ModernTable.wrapInScrollPane(table), BorderLayout.CENTER);
         add(tableCard, BorderLayout.CENTER);
+
+        refreshTheme();
+        UITheme.addThemeListener(themeListener);
+    }
+
+    public void refreshTheme() {
+        setBackground(UITheme.bg());
+        revalidate();
+        repaint();
     }
 
     private void assignSelected() {
@@ -169,8 +177,8 @@ public class AdminComplaintsPanel extends JPanel {
             Object offSel = officerFilter.getSelectedItem();
             if ("Unassigned".equals(offSel)) {
                 officerId = "UNASSIGNED";
-            } else if (offSel instanceof Officer) {
-                officerId = ((Officer) offSel).getId();
+            } else if (offSel instanceof User) {
+                officerId = ((User) offSel).getId();
             }
 
             List<Complaint> filtered = complaintService.filterComplaints(all, searchField.getText(), status, catId, officerId);
