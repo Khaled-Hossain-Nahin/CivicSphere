@@ -31,15 +31,15 @@ public class StatCard extends RoundedPanel {
 
         titleLabel = new JLabel(title);
         titleLabel.setFont(UITheme.FONT_LABEL);
-        titleLabel.setForeground(UITheme.TEXT_SECONDARY);
+        titleLabel.setForeground(UITheme.textSecondary());
 
         valueLabel = new JLabel(initialValue);
         valueLabel.setFont(UITheme.FONT_STAT_VALUE);
-        valueLabel.setForeground(UITheme.TEXT_PRIMARY);
+        valueLabel.setForeground(UITheme.textPrimary());
 
         subtitleLabel = new JLabel(subtitle == null ? "" : subtitle);
         subtitleLabel.setFont(UITheme.FONT_SMALL);
-        subtitleLabel.setForeground(UITheme.TEXT_SECONDARY);
+        subtitleLabel.setForeground(UITheme.textSecondary());
 
         content.add(titleLabel);
         content.add(Box.createVerticalStrut(6));
@@ -62,6 +62,7 @@ public class StatCard extends RoundedPanel {
 
     @Override
     protected void paintComponent(Graphics g) {
+        setBackground(UITheme.cardBg());
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
