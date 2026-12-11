@@ -38,7 +38,7 @@ public class RegisterFrame extends JFrame {
 
     public RegisterFrame(AuthService authService, UserService userService,
                          CategoryService categoryService, ComplaintService complaintService) {
-        super("CivicTrack - Citizen Registration");
+        super("Civic Sphere - Citizen Registration");
         this.authService = authService;
         this.userService = userService;
         this.categoryService = categoryService;
