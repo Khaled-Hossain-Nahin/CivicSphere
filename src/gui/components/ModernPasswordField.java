@@ -1,6 +1,5 @@
 package gui.components;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -20,11 +19,9 @@ public class ModernPasswordField extends JPasswordField {
         this.placeholder = placeholder;
         this.defaultEchoChar = getEchoChar();
         setFont(UITheme.FONT_BODY);
-        setForeground(UITheme.textPrimary());
-        setCaretColor(UITheme.textPrimary());
-        setBackground(UITheme.cardBg());
         setOpaque(false);
         setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        refreshTheme();
 
         addFocusListener(new FocusAdapter() {
             @Override
@@ -41,6 +38,13 @@ public class ModernPasswordField extends JPasswordField {
         });
     }
 
+    public void refreshTheme() {
+        setForeground(UITheme.textPrimary());
+        setCaretColor(UITheme.textPrimary());
+        setBackground(UITheme.cardBg());
+        repaint();
+    }
+
     public void setPasswordVisible(boolean visible) {
         setEchoChar(visible ? (char) 0 : defaultEchoChar);
     }
@@ -53,6 +57,9 @@ public class ModernPasswordField extends JPasswordField {
 
     @Override
     protected void paintComponent(Graphics g) {
+        setForeground(UITheme.textPrimary());
+        setCaretColor(UITheme.textPrimary());
+
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setColor(isEnabled() ? UITheme.cardBg() : UITheme.bgPrimary());
