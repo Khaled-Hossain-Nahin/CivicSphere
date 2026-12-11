@@ -21,11 +21,9 @@ public class ModernTextField extends JTextField {
     public ModernTextField(String placeholder) {
         this.placeholder = placeholder;
         setFont(UITheme.FONT_BODY);
-        setForeground(UITheme.textPrimary());
-        setCaretColor(UITheme.textPrimary());
-        setBackground(UITheme.cardBg());
         setOpaque(false);
         setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        refreshTheme();
 
         addFocusListener(new FocusAdapter() {
             @Override
@@ -42,6 +40,13 @@ public class ModernTextField extends JTextField {
         });
     }
 
+    public void refreshTheme() {
+        setForeground(UITheme.textPrimary());
+        setCaretColor(UITheme.textPrimary());
+        setBackground(UITheme.cardBg());
+        repaint();
+    }
+
     public void setPlaceholder(String placeholder) {
         this.placeholder = placeholder;
         repaint();
@@ -55,6 +60,9 @@ public class ModernTextField extends JTextField {
 
     @Override
     protected void paintComponent(Graphics g) {
+        setForeground(UITheme.textPrimary());
+        setCaretColor(UITheme.textPrimary());
+
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setColor(isEnabled() ? UITheme.cardBg() : UITheme.bgPrimary());
