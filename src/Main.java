@@ -9,6 +9,7 @@ import service.CategoryService;
 import service.ComplaintService;
 import service.UserService;
 import storage.FileDataStore;
+import util.UITheme;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,6 +18,9 @@ public class Main {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } catch (Exception ignored) {
             }
+
+           
+            UITheme.setMode(UITheme.Mode.DARK);
 
             try {
                 DataStore dataStore = new FileDataStore("data");
