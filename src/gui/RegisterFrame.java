@@ -11,6 +11,7 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.Arrays;
 import javax.swing.BorderFactory;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -49,10 +50,10 @@ public class RegisterFrame extends JFrame {
         setSize(960, 660);
         setMinimumSize(new Dimension(840, 600));
         setLocationRelativeTo(null);
-        buildUI();
+        buildUI(false);
     }
 
-    private void buildUI() {
+    private void buildUI(boolean showPasswordsSelected) {
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(UITheme.bgPrimary());
         root.add(new BrandSidePanel(), BorderLayout.WEST);
@@ -70,7 +71,7 @@ public class RegisterFrame extends JFrame {
         themeBtn.setPreferredSize(new Dimension(112, 32));
         themeBtn.addActionListener(e -> {
             UITheme.toggleMode();
-            rebuildUI();
+            rebuildUI(showPasswordsSelected);
         });
         topBar.add(themeBtn);
         rightContainer.add(topBar, BorderLayout.NORTH);
@@ -106,6 +107,13 @@ public class RegisterFrame extends JFrame {
         gbc.insets = new Insets(0, 0, 18, 0);
         formCard.add(sub, gbc);
 
+        nameField.refreshTheme();
+        emailField.refreshTheme();
+        passwordField.refreshTheme();
+        confirmField.refreshTheme();
+        passwordField.setPasswordVisible(showPasswordsSelected);
+        confirmField.setPasswordVisible(showPasswordsSelected);
+
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 4, 0);
         formCard.add(makeLabel("Full Name"), gbc);
@@ -134,7 +142,7 @@ public class RegisterFrame extends JFrame {
         gbc.insets = new Insets(0, 0, 8, 0);
         formCard.add(confirmField, gbc);
 
-        JCheckBox showPass = new JCheckBox("Show passwords");
+        JCheckBox showPass = new JCheckBox("Show passwords", showPasswordsSelected);
         showPass.setOpaque(false);
         showPass.setFont(UITheme.FONT_SMALL);
         showPass.setForeground(UITheme.textSecondary());
@@ -176,8 +184,8 @@ public class RegisterFrame extends JFrame {
         setContentPane(root);
     }
 
-    private void rebuildUI() {
-        buildUI();
+    private void rebuildUI(boolean showPasswordsSelected) {
+        buildUI(showPasswordsSelected);
         revalidate();
         repaint();
     }
@@ -202,7 +210,12 @@ public class RegisterFrame extends JFrame {
         SwingWorker<Citizen, Void> worker = new SwingWorker<Citizen, Void>() {
             @Override
             protected Citizen doInBackground() throws Exception {
-                return authService.registerCitizen(fullName, email, password, confirm);
+                try {
+                    return authService.registerCitizen(fullName, email, password, confirm);
+                } finally {
+                    Arrays.fill(password, '\0');
+                    Arrays.fill(confirm, '\0');
+                }
             }
 
             @Override
