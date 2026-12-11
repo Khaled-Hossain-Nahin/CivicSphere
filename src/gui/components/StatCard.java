@@ -3,6 +3,7 @@ package gui.components;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -23,22 +24,22 @@ public class StatCard extends RoundedPanel {
         super(new BorderLayout(), 12);
         this.accentColor = accentColor;
         setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
-        setPreferredSize(new Dimension(180, 126));
+        setPreferredSize(new Dimension(180, 134));
 
         JPanel content = new JPanel();
         content.setOpaque(false);
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
 
         titleLabel = new JLabel(title);
-        titleLabel.setFont(UITheme.FONT_LABEL);
+        titleLabel.setFont(UITheme.FONT_LABEL.deriveFont(Font.BOLD, 15f));
         titleLabel.setForeground(UITheme.textSecondary());
 
         valueLabel = new JLabel(initialValue);
-        valueLabel.setFont(UITheme.FONT_STAT_VALUE);
+        valueLabel.setFont(UITheme.FONT_STAT_VALUE.deriveFont(Font.BOLD, 34f));
         valueLabel.setForeground(UITheme.textPrimary());
 
         subtitleLabel = new JLabel(subtitle == null ? "" : subtitle);
-        subtitleLabel.setFont(UITheme.FONT_SMALL);
+        subtitleLabel.setFont(UITheme.FONT_SMALL.deriveFont(Font.PLAIN, 13f));
         subtitleLabel.setForeground(UITheme.textSecondary());
 
         content.add(titleLabel);
@@ -63,6 +64,10 @@ public class StatCard extends RoundedPanel {
     @Override
     protected void paintComponent(Graphics g) {
         setBackground(UITheme.cardBg());
+        titleLabel.setForeground(UITheme.textSecondary());
+        valueLabel.setForeground(UITheme.textPrimary());
+        subtitleLabel.setForeground(UITheme.textSecondary());
+
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
