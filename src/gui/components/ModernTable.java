@@ -26,22 +26,22 @@ public class ModernTable extends JTable {
     public ModernTable(DefaultTableModel model) {
         super(model);
         setFont(UITheme.FONT_BODY);
-        setForeground(UITheme.TEXT_PRIMARY);
-        setBackground(UITheme.CARD_BG);
+        setForeground(UITheme.textPrimary());
+        setBackground(UITheme.cardBg());
         setRowHeight(44);
         setShowVerticalLines(false);
         setShowHorizontalLines(true);
-        setGridColor(UITheme.BORDER);
+        setGridColor(UITheme.border());
         setIntercellSpacing(new Dimension(0, 1));
         setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        setSelectionBackground(UITheme.ROW_SELECT);
-        setSelectionForeground(UITheme.TEXT_PRIMARY);
+        setSelectionBackground(UITheme.rowSelect());
+        setSelectionForeground(UITheme.textPrimary());
         setFillsViewportHeight(true);
 
         JTableHeader header = getTableHeader();
         header.setFont(UITheme.FONT_TABLE_HEADER);
-        header.setBackground(UITheme.BG_PRIMARY);
-        header.setForeground(UITheme.TEXT_SECONDARY);
+        header.setBackground(UITheme.bgPrimary());
+        header.setForeground(UITheme.textSecondary());
         header.setPreferredSize(new Dimension(header.getPreferredSize().width, 40));
         header.setReorderingAllowed(false);
         header.setDefaultRenderer(new HeaderRenderer());
@@ -51,8 +51,8 @@ public class ModernTable extends JTable {
 
     public static JScrollPane wrapInScrollPane(ModernTable table) {
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setBorder(BorderFactory.createLineBorder(UITheme.BORDER, 1));
-        scroll.getViewport().setBackground(UITheme.CARD_BG);
+        scroll.setBorder(BorderFactory.createLineBorder(UITheme.border(), 1));
+        scroll.getViewport().setBackground(UITheme.cardBg());
         scroll.getVerticalScrollBar().setUnitIncrement(22);
         return scroll;
     }
@@ -79,11 +79,11 @@ public class ModernTable extends JTable {
                                                        boolean hasFocus, int row, int column) {
             JLabel lbl = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
             lbl.setFont(UITheme.FONT_TABLE_HEADER);
-            lbl.setForeground(UITheme.TEXT_SECONDARY);
-            lbl.setBackground(UITheme.BG_PRIMARY);
+            lbl.setForeground(UITheme.textSecondary());
+            lbl.setBackground(UITheme.bgPrimary());
             lbl.setOpaque(true);
             lbl.setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createMatteBorder(0, 0, 1, 0, UITheme.BORDER),
+                    BorderFactory.createMatteBorder(0, 0, 1, 0, UITheme.border()),
                     BorderFactory.createEmptyBorder(0, 12, 0, 12)
             ));
             lbl.setHorizontalAlignment(SwingConstants.LEFT);
@@ -97,11 +97,11 @@ public class ModernTable extends JTable {
                                                        boolean hasFocus, int row, int column) {
             JLabel lbl = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, false, row, column);
             lbl.setFont(UITheme.FONT_BODY);
-            lbl.setForeground(UITheme.TEXT_PRIMARY);
+            lbl.setForeground(UITheme.textPrimary());
             if (!isSelected) {
-                lbl.setBackground(row % 2 == 0 ? UITheme.CARD_BG : UITheme.ROW_ALT);
+                lbl.setBackground(row % 2 == 0 ? UITheme.cardBg() : UITheme.rowAlt());
             } else {
-                lbl.setBackground(UITheme.ROW_SELECT);
+                lbl.setBackground(UITheme.rowSelect());
             }
             lbl.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
             return lbl;
@@ -114,11 +114,11 @@ public class ModernTable extends JTable {
                                                        boolean hasFocus, int row, int column) {
             JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
             panel.setOpaque(true);
-            panel.setBackground(isSelected ? UITheme.ROW_SELECT : (row % 2 == 0 ? UITheme.CARD_BG : UITheme.ROW_ALT));
+            panel.setBackground(isSelected ? UITheme.rowSelect() : (row % 2 == 0 ? UITheme.cardBg() : UITheme.rowAlt()));
             if (value instanceof ComplaintStatus) {
                 panel.add(new StatusBadge((ComplaintStatus) value));
             } else if (value != null) {
-                panel.add(new StatusBadge(value.toString(), UITheme.TEXT_SECONDARY, UITheme.BG_PRIMARY));
+                panel.add(new StatusBadge(value.toString(), UITheme.textSecondary(), UITheme.bgPrimary()));
             }
             return panel;
         }
@@ -130,7 +130,7 @@ public class ModernTable extends JTable {
                                                        boolean hasFocus, int row, int column) {
             JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
             panel.setOpaque(true);
-            panel.setBackground(isSelected ? UITheme.ROW_SELECT : (row % 2 == 0 ? UITheme.CARD_BG : UITheme.ROW_ALT));
+            panel.setBackground(isSelected ? UITheme.rowSelect() : (row % 2 == 0 ? UITheme.cardBg() : UITheme.rowAlt()));
             boolean active = Boolean.TRUE.equals(value) || "Active".equalsIgnoreCase(String.valueOf(value));
             panel.add(StatusBadge.activeBadge(active));
             return panel;
@@ -150,7 +150,7 @@ public class ModernTable extends JTable {
         private JPanel createCellPanel(JTable table, boolean isSelected, int row, boolean interactive) {
             JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
             panel.setOpaque(true);
-            panel.setBackground(isSelected ? UITheme.ROW_SELECT : (row % 2 == 0 ? UITheme.CARD_BG : UITheme.ROW_ALT));
+            panel.setBackground(isSelected ? UITheme.rowSelect() : (row % 2 == 0 ? UITheme.cardBg() : UITheme.rowAlt()));
 
             ModernButton btn = new ModernButton(label, ModernButton.Variant.SECONDARY);
             btn.setFont(UITheme.FONT_BADGE);
