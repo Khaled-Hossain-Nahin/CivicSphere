@@ -7,11 +7,16 @@ import gui.components.ModernTable;
 import gui.components.ModernTextField;
 import gui.components.RoundedPanel;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Frame;
+import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.BorderFactory;
@@ -20,6 +25,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
+import javax.swing.plaf.basic.BasicTabbedPaneUI;
 import javax.swing.table.DefaultTableModel;
 import model.Officer;
 import model.Role;
@@ -31,9 +37,6 @@ public class AdminUsersPanel extends JPanel {
     private final UserService userService;
     private final Runnable onDataChanged;
 
-    private final RoundedPanel toolbar;
-    private final RoundedPanel card;
-
     private final DefaultTableModel citizenModel;
     private final DefaultTableModel officerModel;
     private final ModernTable citizenTable;
@@ -41,23 +44,24 @@ public class AdminUsersPanel extends JPanel {
     private final List<User> citizenList = new ArrayList<User>();
     private final List<User> officerList = new ArrayList<User>();
     private final JTabbedPane tabs = new JTabbedPane();
+    private final JLabel titleLabel;
 
     public AdminUsersPanel(UserService userService, Runnable onDataChanged) {
         this.userService = userService;
         this.onDataChanged = onDataChanged;
 
         setLayout(new BorderLayout(0, 16));
-        setBackground(UITheme.bgPrimary());
+        setOpaque(true);
+        setBackground(currentPageBg());
         setBorder(BorderFactory.createEmptyBorder(20, 24, 24, 24));
 
-        toolbar = new RoundedPanel(new BorderLayout(), 12);
-        toolbar.setBackground(UITheme.cardBg());
+        RoundedPanel toolbar = new RoundedPanel(new BorderLayout(), 12);
         toolbar.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
 
-        JLabel title = new JLabel("Manage Citizens & Field Officers");
-        title.setFont(UITheme.FONT_SECTION_TITLE);
-        title.setForeground(UITheme.textPrimary());
-        toolbar.add(title, BorderLayout.WEST);
+        titleLabel = new JLabel("Manage Citizens & Field Officers");
+        titleLabel.setFont(UITheme.FONT_SECTION_TITLE);
+        titleLabel.setForeground(UITheme.textPrimary());
+        toolbar.add(titleLabel, BorderLayout.WEST);
 
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         btns.setOpaque(false);
@@ -92,16 +96,71 @@ public class AdminUsersPanel extends JPanel {
         officerTable.setActiveBadgeColumn(4);
 
         tabs.setFont(UITheme.FONT_BODY_BOLD);
-        tabs.setBackground(UITheme.cardBg());
-        tabs.setForeground(UITheme.textPrimary());
+        tabs.setOpaque(false);
+        tabs.setUI(new BasicTabbedPaneUI() {
+            @Override
+            protected void paintTabBackground(Graphics g, int tabPlacement, int tabIndex,
+                                              int x, int y, int w, int h, boolean isSelected) {
+                Color bg = UITheme.cardBg();
+                if (isSelected) {
+                    bg = isDarkTheme() ? Color.decode("#16253B") : Color.decode("#EBF0FF");
+                }
+                g.setColor(bg);
+                g.fillRect(x, y, w, h);
+                if (isSelected) {
+                    g.setColor(isDarkTheme() ? Color.decode("#00D9FF") : Color.decode("#315BFF"));
+                    g.fillRect(x, y + h - 3, w, 3);
+                }
+            }
+
+            @Override
+            protected void paintTabBorder(Graphics g, int tabPlacement, int tabIndex,
+                                          int x, int y, int w, int h, boolean isSelected) {
+                g.setColor(isDarkTheme() ? Color.decode("#263A55") : Color.decode("#E5EAF1"));
+                g.drawRect(x, y, w - 1, h - 1);
+            }
+
+            @Override
+            protected void paintContentBorder(Graphics g, int tabPlacement, int selectedIndex) {
+            }
+
+            @Override
+            protected void paintText(Graphics g, int tabPlacement, Font font,
+                                     FontMetrics metrics, int tabIndex, String title,
+                                     Rectangle textRect, boolean isSelected) {
+                g.setFont(font);
+                g.setColor(isSelected ? UITheme.textPrimary() : UITheme.textSecondary());
+                g.drawString(title, textRect.x, textRect.y + metrics.getAscent());
+            }
+        });
+
         tabs.addTab("Citizens", ModernTable.wrapInScrollPane(citizenTable));
         tabs.addTab("Officers", ModernTable.wrapInScrollPane(officerTable));
 
-        card = new RoundedPanel(new BorderLayout(), 12);
-        card.setBackground(UITheme.cardBg());
+        RoundedPanel card = new RoundedPanel(new BorderLayout(), 12);
         card.setBorder(BorderFactory.createEmptyBorder(12, 14, 14, 14));
         card.add(tabs, BorderLayout.CENTER);
         add(card, BorderLayout.CENTER);
+    }
+
+    private boolean isDarkTheme() {
+        Color c = UITheme.cardBg();
+        return c != null && c.getRed() < 128;
+    }
+
+    private Color currentPageBg() {
+        return isDarkTheme() ? Color.decode("#050B16") : Color.decode("#F5F7FB");
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        setBackground(currentPageBg());
+        if (titleLabel != null) {
+            titleLabel.setForeground(UITheme.textPrimary());
+        }
+        tabs.setBackground(UITheme.cardBg());
+        tabs.setForeground(UITheme.textPrimary());
+        super.paintComponent(g);
     }
 
     private User getSelectedUser() {
@@ -282,12 +341,6 @@ public class AdminUsersPanel extends JPanel {
     }
 
     public void refreshData() {
-        setBackground(UITheme.bgPrimary());
-        toolbar.setBackground(UITheme.cardBg());
-        card.setBackground(UITheme.cardBg());
-        tabs.setBackground(UITheme.cardBg());
-        tabs.setForeground(UITheme.textPrimary());
-
         try {
             citizenList.clear();
             citizenList.addAll(userService.getUsersByRole(Role.CITIZEN));
