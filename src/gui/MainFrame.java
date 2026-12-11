@@ -42,14 +42,14 @@ public class MainFrame extends JFrame {
     private final ComplaintService complaintService;
     private final User currentUser;
 
-    private final CardLayout cardLayout = new CardLayout();
-    private final JPanel contentPanel = new JPanel(cardLayout);
-    private final Map<String, SidebarNavItem> navButtons = new LinkedHashMap<String, SidebarNavItem>();
-    private final Map<String, String> pageTitles = new LinkedHashMap<String, String>();
-    private final Map<String, String> pageSubtitles = new LinkedHashMap<String, String>();
+    private CardLayout cardLayout;
+    private JPanel contentPanel;
+    private Map<String, SidebarNavItem> navButtons;
+    private Map<String, String> pageTitles;
+    private Map<String, String> pageSubtitles;
 
-    private final JLabel topTitleLabel = new JLabel();
-    private final JLabel topSubLabel = new JLabel();
+    private JLabel topTitleLabel;
+    private JLabel topSubLabel;
 
     private String activeCard = "";
     private String previousCard = "";
@@ -67,7 +67,7 @@ public class MainFrame extends JFrame {
 
     public MainFrame(AuthService authService, UserService userService,
                      CategoryService categoryService, ComplaintService complaintService) {
-        super("Civic Sphere" - Smart Community Reporting System");
+        super("Civic Sphere - Smart Community Reporting System");
         this.authService = authService;
         this.userService = userService;
         this.categoryService = categoryService;
@@ -84,12 +84,21 @@ public class MainFrame extends JFrame {
     }
 
     private void buildLayout() {
+        cardLayout = new CardLayout();
+        contentPanel = new JPanel(cardLayout);
+        navButtons = new LinkedHashMap<String, SidebarNavItem>();
+        pageTitles = new LinkedHashMap<String, String>();
+        pageSubtitles = new LinkedHashMap<String, String>();
+        topTitleLabel = new JLabel();
+        topSubLabel = new JLabel();
+
         JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(UITheme.BG_PRIMARY);
+        root.setBackground(UITheme.bgPrimary());
 
         JPanel sidebar = new JPanel(new BorderLayout());
-        sidebar.setBackground(UITheme.BG_SIDEBAR);
+        sidebar.setBackground(UITheme.bgSidebar());
         sidebar.setPreferredSize(new Dimension(246, 900));
+        sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, UITheme.border()));
 
         JPanel brandBox = new JPanel();
         brandBox.setOpaque(false);
@@ -97,10 +106,10 @@ public class MainFrame extends JFrame {
         brandBox.setBorder(BorderFactory.createEmptyBorder(24, 22, 24, 18));
         JLabel brandTitle = new JLabel("Civic Sphere");
         brandTitle.setFont(UITheme.FONT_BRAND);
-        brandTitle.setForeground(UITheme.TEXT_ON_DARK);
+        brandTitle.setForeground(UITheme.textOnDark());
         JLabel brandSub = new JLabel("Smart Community System");
         brandSub.setFont(UITheme.FONT_SMALL);
-        brandSub.setForeground(UITheme.ACCENT);
+        brandSub.setForeground(UITheme.neonHighlight());
         brandBox.add(brandTitle);
         brandBox.add(Box.createVerticalStrut(3));
         brandBox.add(brandSub);
@@ -192,12 +201,12 @@ public class MainFrame extends JFrame {
         root.add(sidebar, BorderLayout.WEST);
 
         JPanel rightArea = new JPanel(new BorderLayout());
-        rightArea.setBackground(UITheme.BG_PRIMARY);
+        rightArea.setBackground(UITheme.bgPrimary());
 
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(UITheme.CARD_BG);
+        topBar.setBackground(UITheme.cardBg());
         topBar.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, UITheme.BORDER),
+                BorderFactory.createMatteBorder(0, 0, 1, 0, UITheme.border()),
                 BorderFactory.createEmptyBorder(14, 24, 14, 24)
         ));
 
@@ -205,15 +214,15 @@ public class MainFrame extends JFrame {
         titleStack.setOpaque(false);
         titleStack.setLayout(new BoxLayout(titleStack, BoxLayout.Y_AXIS));
         topTitleLabel.setFont(UITheme.FONT_PAGE_TITLE);
-        topTitleLabel.setForeground(UITheme.TEXT_PRIMARY);
+        topTitleLabel.setForeground(UITheme.textPrimary());
         topSubLabel.setFont(UITheme.FONT_SMALL);
-        topSubLabel.setForeground(UITheme.TEXT_SECONDARY);
+        topSubLabel.setForeground(UITheme.textSecondary());
         titleStack.add(topTitleLabel);
         titleStack.add(Box.createVerticalStrut(2));
         titleStack.add(topSubLabel);
         topBar.add(titleStack, BorderLayout.WEST);
 
-        JPanel userBox = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 4));
+        JPanel userBox = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 4));
         userBox.setOpaque(false);
 
         JPanel userText = new JPanel();
@@ -221,12 +230,28 @@ public class MainFrame extends JFrame {
         userText.setLayout(new BoxLayout(userText, BoxLayout.Y_AXIS));
         JLabel nameLbl = new JLabel(currentUser.getFullName());
         nameLbl.setFont(UITheme.FONT_BODY_BOLD);
-        nameLbl.setForeground(UITheme.TEXT_PRIMARY);
+        nameLbl.setForeground(UITheme.textPrimary());
         JLabel roleLbl = new JLabel(currentUser.getRole().getDisplayName() + "  -  " + currentUser.getEmail());
         roleLbl.setFont(UITheme.FONT_SMALL);
-        roleLbl.setForeground(UITheme.TEXT_SECONDARY);
+        roleLbl.setForeground(UITheme.textSecondary());
         userText.add(nameLbl);
         userText.add(roleLbl);
+
+        ModernButton themeToggleBtn = new ModernButton(
+                UITheme.isDark() ? "Light Mode" : "Dark Mode",
+                ModernButton.Variant.SECONDARY
+        );
+        themeToggleBtn.setFont(UITheme.FONT_SMALL);
+        themeToggleBtn.setPreferredSize(new Dimension(112, 34));
+        themeToggleBtn.addActionListener(e -> {
+            String targetCard = activeCard.isEmpty() ? getDefaultCard() : activeCard;
+            UITheme.toggleMode();
+            buildLayout();
+            refreshAllRolePanels();
+            navigateTo(targetCard);
+            revalidate();
+            repaint();
+        });
 
         ModernButton passBtn = new ModernButton("Change Password", ModernButton.Variant.SECONDARY);
         passBtn.setFont(UITheme.FONT_SMALL);
@@ -237,6 +262,7 @@ public class MainFrame extends JFrame {
         });
 
         userBox.add(userText);
+        userBox.add(themeToggleBtn);
         userBox.add(passBtn);
         topBar.add(userBox, BorderLayout.EAST);
 

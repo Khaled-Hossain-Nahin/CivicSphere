@@ -7,6 +7,7 @@ import gui.components.ModernPasswordField;
 import gui.components.ModernTextField;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -53,16 +54,34 @@ public class RegisterFrame extends JFrame {
 
     private void buildUI() {
         JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(UITheme.BG_PRIMARY);
+        root.setBackground(UITheme.bgPrimary());
         root.add(new BrandSidePanel(), BorderLayout.WEST);
 
+        JPanel rightContainer = new JPanel(new BorderLayout());
+        rightContainer.setBackground(UITheme.bgPrimary());
+
+        JPanel topBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 12));
+        topBar.setOpaque(false);
+        ModernButton themeBtn = new ModernButton(
+                UITheme.isDark() ? "Light Mode" : "Dark Mode",
+                ModernButton.Variant.SECONDARY
+        );
+        themeBtn.setFont(UITheme.FONT_SMALL);
+        themeBtn.setPreferredSize(new Dimension(112, 32));
+        themeBtn.addActionListener(e -> {
+            UITheme.toggleMode();
+            rebuildUI();
+        });
+        topBar.add(themeBtn);
+        rightContainer.add(topBar, BorderLayout.NORTH);
+
         JPanel rightWrapper = new JPanel(new GridBagLayout());
-        rightWrapper.setBackground(UITheme.BG_PRIMARY);
+        rightWrapper.setOpaque(false);
 
         JPanel formCard = new JPanel(new GridBagLayout());
-        formCard.setBackground(UITheme.CARD_BG);
+        formCard.setBackground(UITheme.cardBg());
         formCard.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(UITheme.BORDER, 1, true),
+                BorderFactory.createLineBorder(UITheme.border(), 1, true),
                 BorderFactory.createEmptyBorder(28, 36, 28, 36)
         ));
         formCard.setPreferredSize(new Dimension(420, 540));
@@ -75,14 +94,14 @@ public class RegisterFrame extends JFrame {
         int row = 0;
         JLabel heading = new JLabel("Citizen Registration");
         heading.setFont(UITheme.FONT_PAGE_TITLE);
-        heading.setForeground(UITheme.TEXT_PRIMARY);
+        heading.setForeground(UITheme.textPrimary());
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 4, 0);
         formCard.add(heading, gbc);
 
         JLabel sub = new JLabel("Create an account to submit and track community issues.");
         sub.setFont(UITheme.FONT_SMALL);
-        sub.setForeground(UITheme.TEXT_SECONDARY);
+        sub.setForeground(UITheme.textSecondary());
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 18, 0);
         formCard.add(sub, gbc);
@@ -118,7 +137,7 @@ public class RegisterFrame extends JFrame {
         JCheckBox showPass = new JCheckBox("Show passwords");
         showPass.setOpaque(false);
         showPass.setFont(UITheme.FONT_SMALL);
-        showPass.setForeground(UITheme.TEXT_SECONDARY);
+        showPass.setForeground(UITheme.textSecondary());
         showPass.addActionListener(e -> {
             boolean vis = showPass.isSelected();
             passwordField.setPasswordVisible(vis);
@@ -129,7 +148,7 @@ public class RegisterFrame extends JFrame {
         formCard.add(showPass, gbc);
 
         errorLabel.setFont(UITheme.FONT_SMALL);
-        errorLabel.setForeground(UITheme.ERROR);
+        errorLabel.setForeground(UITheme.error());
         gbc.gridy = row++;
         gbc.insets = new Insets(0, 0, 10, 0);
         formCard.add(errorLabel, gbc);
@@ -152,14 +171,21 @@ public class RegisterFrame extends JFrame {
         getRootPane().setDefaultButton(registerBtn);
 
         rightWrapper.add(formCard);
-        root.add(rightWrapper, BorderLayout.CENTER);
+        rightContainer.add(rightWrapper, BorderLayout.CENTER);
+        root.add(rightContainer, BorderLayout.CENTER);
         setContentPane(root);
+    }
+
+    private void rebuildUI() {
+        buildUI();
+        revalidate();
+        repaint();
     }
 
     private JLabel makeLabel(String text) {
         JLabel l = new JLabel(text);
         l.setFont(UITheme.FONT_LABEL);
-        l.setForeground(UITheme.TEXT_PRIMARY);
+        l.setForeground(UITheme.textPrimary());
         return l;
     }
 
