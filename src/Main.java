@@ -34,7 +34,7 @@ public class Main {
                 loginFrame.setVisible(true);
             } catch (DataStorageException ex) {
                 Dialogs.showError(null, "Storage Initialization Error",
-                        "CivicTrack could not load local data files:\n" + ex.getMessage());
+                        "CivicSphere could not load local data files:\n" + ex.getMessage());
             }
         });
     }
